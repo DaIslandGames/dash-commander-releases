@@ -35,6 +35,53 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.7.3-beta] - 2026-11-29
+
+For testers whose Diagnostics are all green but who still get no game data. Also a new trigger test
+and a progressive brake.
+
+### Fixed
+- **Phones couldn't reach the dashboard on a fresh install.** The second screen now defaults to on: the
+  dashboard is served on the network and the remote controls stay read-only until a device is paired.
+  Settings saved by 0.7.2 with the old "off" default are switched on once.
+- **The Data Out IP showed 127.0.0.1 at startup** because the network IP wasn't detected yet. It is now
+  detected before it's logged or shown. Until the full adapter check finishes, a quick
+  default-route lookup is used instead of 127.0.0.1.
+- **Forza install detection said "unknown (running from )"** when Windows hid the game's path. The
+  path is now read with QueryFullProcessImageNameW. Steam libraries (libraryfolders.vdf) are also
+  checked for a Forza folder. If neither works, it says "Steam or other (path hidden; forzahorizon6
+  running)".
+
+### Changed
+- **Progressive brake (L2).** The brake now uses the DualSense multi-position feedback mode, with a
+  separate strength for each of the 9 trigger zones. Resistance rises the deeper you press: light at
+  the top and stiff near the bottom, like a real brake pedal.
+  - New **Brake progression** setting, 0-10, default 6. 0 gives the same resistance over the whole
+    travel; higher values give a softer top and a firmer bottom, up to brake stiffness + 3 (max 8) in
+    the last zone. Brake stiffness still sets the overall feel.
+  - ABS works as before. While the tyres lock, the ABS pulse takes over L2, and the progressive
+    resistance is back on the next update.
+  - Presets: Default 6, Light 4, Sim (heavy) 9 (brake stiffness 6, since the progression adds the
+    bottom firmness).
+- **Trigger test: on/off toggle instead of the 3-second test** (Diagnostics page and tray →
+  **Trigger test**).
+  - Pick the effect to feel: gas resistance, brake resistance (progressive), ABS pulse, traction-loss
+    buzz, shift/redline vibration, or All (cycles every 2.5 s).
+  - Resistance and vibration strength sliders on the Diagnostics page. No game data needed, and it
+    works even with adaptive triggers switched off.
+  - Stays on until you turn it off. Turns itself off when real driving data starts or the app exits.
+  - The welcome page's 6-second demo is still there.
+
+### Added
+- **Tray: "Last game packet: never / Ns ago from IP:port (port, bytes)"**, updated live in the tray
+  tooltip (every 2 s) and the menu. You can see whether anything arrives while you drive.
+- **Diagnostics: next steps when the self-test passes but the game sends nothing:**
+  - restart the game after turning Data Out on;
+  - drive in free roam;
+  - try port 20777 (also listened on);
+  - check Resource Monitor → Network for forzahorizon*.exe sending UDP;
+  - modded or non-clean installs may not send Data Out.
+
 ## [v0.7.2-beta] - 2026-11-29
 
 Fixes for "telemetry never arrives" (FH6 tester report) and the crash dialog on exit.
@@ -163,7 +210,8 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - Dashboard layout shrink bug (the "shrink fix").
 - CI runs the tests in UTF-8 mode on Windows.
 
-[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.2-beta...HEAD
+[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.3-beta...HEAD
+[v0.7.3-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.2-beta...v0.7.3-beta
 [v0.7.2-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.1-beta...v0.7.2-beta
 [v0.7.1-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta.2...v0.7.1-beta
 [v0.7.0-beta.2]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta...v0.7.0-beta.2
