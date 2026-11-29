@@ -35,9 +35,63 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.7.2-beta] - 2026-11-29
+
+Fixes for "telemetry never arrives" (FH6 tester report) and the crash dialog on exit.
+
 ### Fixed
+- **Crash dialog when closing the app.** Tray → Exit stopped the app, then a second stop request hit the
+  already-closed event loop ("RuntimeError: Event loop is closed" in a PyInstaller "Unhandled
+  exception" box). Stopping is now safe to repeat.
+- Errors are never lost any more. Logging starts first. Any crash is written to `dashcommander.log`
+  and to `crash-YYYYMMDD-HHMMSS.txt` in the settings folder, and a short message names the error and
+  the files instead of a raw traceback. If the settings folder can't be written, the temp folder is used.
+- Startup problems no longer stop the app:
+  - UDP 5607 in use or reserved: a clear message on the welcome page, in Diagnostics and in the log.
+  - Dashboard port 3002 busy or reserved by Windows (Hyper-V/WSL ranges): the next free port is used
+    and shown.
+  - mDNS (UDP 5353) unavailable, controller driver failing to load, no tray, or a read-only settings
+    folder: logged, and the app keeps running.
+- On Windows the UDP port is opened exclusively. If another app already holds it, even only on
+  127.0.0.1, the bind now fails with a message, instead of silently receiving nothing while the
+  other app gets the game's packets.
 - CI: release notes are read from the `## [vX.Y.Z-beta]` changelog heading, and the build fails if
-  that section is missing. (The v0.7.1-beta notes were set by hand after the build.)
+  that section is missing.
+- The "allow phones on your network" firewall question no longer appears when the installer's firewall
+  rule is already there. Tests can no longer open a blocking dialog, and CI stops the test step after
+  15 minutes instead of hanging.
+
+### Changed
+- **Listens on all network interfaces (0.0.0.0) by default.** Saved settings that still had the old
+  127.0.0.1 default are moved over. The game can now send to this PC's network IP, which also works
+  when an Xbox app / Game Pass install can't reach 127.0.0.1, or when the game runs on another device.
+- **One Data Out IP everywhere.** The welcome page, Diagnostics, the tray tooltip and menu ("Data Out
+  IP: x.x.x.x  Port: 5607", click to copy), README and TESTING.md show this PC's main network IPv4.
+  127.0.0.1 is mentioned only as a fallback.
+  - The IP is picked from the default-route adapter, skipping Hyper-V, WSL, VPN, VirtualBox and
+    similar virtual adapters.
+  - It is refreshed every 30 s.
+- The trigger demo now runs even while stale game data is around (it overrides game-driven effects
+  while it runs).
+
+### Added
+- **Diagnostics** (tray menu and welcome page). Step-by-step checks with pass/fail and plain-language
+  fixes:
+  - the Data Out IP to enter;
+  - UDP port bound;
+  - game packets in the last 10 s, with size and source;
+  - a self-test packet to 127.0.0.1 and to the LAN IP;
+  - the Windows Firewall rules;
+  - Xbox / Game Pass Forza package detection (Steam vs. Store), with the exact `CheckNetIsolation
+    LoopbackExempt -a -n=<package>` command, a Copy button and an "Allow (admin)" button;
+  - DualSense found (USB/BT) or blocked;
+  - conflicting apps;
+  - **Test triggers (3 s, no game needed)**: strong L2 resistance plus R2 vibration.
+  The results are included in the debug log.
+- The installer adds inbound Windows Firewall allow rules for DashCommander.exe, UDP 5607 and TCP 3002
+  (private and public; one admin prompt, optional task) and removes them on uninstall.
+- The log records the first UDP packet on each port (size and source) and every unrecognised packet
+  size once.
 
 ## [v0.7.1-beta] - 2026-11-29
 
@@ -109,7 +163,8 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - Dashboard layout shrink bug (the "shrink fix").
 - CI runs the tests in UTF-8 mode on Windows.
 
-[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.1-beta...HEAD
+[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.2-beta...HEAD
+[v0.7.2-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.1-beta...v0.7.2-beta
 [v0.7.1-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta.2...v0.7.1-beta
 [v0.7.0-beta.2]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta...v0.7.0-beta.2
 [v0.7.0-beta]: https://github.com/DaIslandGames/dash-commander/releases/tag/v0.7.0-beta
