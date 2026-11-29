@@ -1,4 +1,4 @@
-# Testing Dash Commander v0.7.3-beta: checklist
+# Testing Dash Commander v0.7.4-beta: checklist
 
 Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
 a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
@@ -6,7 +6,7 @@ a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tabl
 Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
 
 ## 1. Install
-- [ ] Run **DashCommander-Setup-0.7.3-beta.exe**.
+- [ ] Run **DashCommander-Setup-0.7.4-beta.exe**.
       If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
       signed yet, so this is expected.)
 - [ ] Leave **Start with Windows** and **Allow Dash Commander through Windows Firewall** ticked and
@@ -42,11 +42,14 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
 ## 5. Feel the triggers
 - [ ] Press **Test triggers** on the Welcome page. You should feel each effect.
 - [ ] Tray → **Trigger test** (or the Diagnostics page): pick one effect (gas, brake, ABS, traction
-      buzz, shift buzz, or All). It stays on until you pick **Off**, so you can take your time. The
+      buzz, shift buzz, shift click, or All). It stays on until you pick **Off**, so you can take your time. The
       Diagnostics page has strength sliders. Press the brake slowly: it should get stiffer the deeper
       you go.
 - [ ] Drive: the gas (R2) should get stiffer, the brake (L2) should get firm and buzz under hard
       braking (ABS), and R2 should rumble when the wheels spin and near the rev limit.
+- [ ] Shift gears (up and down): both triggers should give one short, crisp **click** per gear change.
+      It should feel nothing like the longer rev-limit buzz. Tell us if it's too weak, too strong or
+      too long (Settings: Shift click strength / length).
 - [ ] Try tray → **Adaptive triggers enabled**: turn it off, then on again. Off should make both triggers normal again.
 
 ## 6. Dashboard on your phone (optional)
