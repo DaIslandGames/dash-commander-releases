@@ -36,10 +36,10 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
       within a few seconds.
 
 ## 5. Feel the triggers
-- [ ] Press **Test triggers** on the Welcome page (or tray → **Test triggers**). You should feel each effect.
+- [ ] Press **Test triggers** on the Welcome page (or tray → **Test triggers (6 s demo)**). You should feel each effect.
 - [ ] Drive: the gas (R2) should get stiffer, the brake (L2) should get firm and buzz under hard
       braking (ABS), and R2 should rumble when the wheels spin and near the rev limit.
-- [ ] Try tray → **Adaptive triggers enabled** off and on. Off should make both triggers normal again.
+- [ ] Try tray → **Adaptive triggers enabled**: turn it off, then on again. Off should make both triggers normal again.
 
 ## 6. Dashboard on your phone (optional)
 - [ ] Right-click the tray icon → **Second screen → Show on another device (QR code)…**.
@@ -50,11 +50,10 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
       **name this car** / **rename** and type the right name. Please note which car it was. (Not every
       FH5 car is in the built-in list yet.)
       The phone asks for a **6-digit pairing code** the first time you change something from it. The code
-      is shown on the QR-code page on the PC. You can also do the naming on the PC at
-      `http://127.0.0.1:8765/dash` (no code needed).
+      is shown on the QR-code page on the PC, and in the tray menu under **Second screen → Pairing code**.
 
 ## 7. Exit
-- [ ] Right-click the tray icon → **Exit**. The triggers should go back to normal.
+- [ ] Right-click the tray icon → **Exit (resets triggers)**. The triggers should go back to normal.
 
 ---
 
