@@ -1,4 +1,4 @@
-# Testing Dash Commander v0.7.2-beta: checklist
+# Testing Dash Commander v0.7.3-beta: checklist
 
 Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
 a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
@@ -6,7 +6,7 @@ a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tabl
 Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
 
 ## 1. Install
-- [ ] Run **DashCommander-Setup-0.7.2-beta.exe**.
+- [ ] Run **DashCommander-Setup-0.7.3-beta.exe**.
       If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
       signed yet, so this is expected.)
 - [ ] Leave **Start with Windows** and **Allow Dash Commander through Windows Firewall** ticked and
@@ -40,7 +40,11 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
       within a few seconds.
 
 ## 5. Feel the triggers
-- [ ] Press **Test triggers** on the Welcome page (or tray → **Test triggers (6 s demo)**). You should feel each effect.
+- [ ] Press **Test triggers** on the Welcome page. You should feel each effect.
+- [ ] Tray → **Trigger test** (or the Diagnostics page): pick one effect (gas, brake, ABS, traction
+      buzz, shift buzz, or All). It stays on until you pick **Off**, so you can take your time. The
+      Diagnostics page has strength sliders. Press the brake slowly: it should get stiffer the deeper
+      you go.
 - [ ] Drive: the gas (R2) should get stiffer, the brake (L2) should get firm and buzz under hard
       braking (ABS), and R2 should rumble when the wheels spin and near the rev limit.
 - [ ] Try tray → **Adaptive triggers enabled**: turn it off, then on again. Off should make both triggers normal again.
@@ -79,8 +83,13 @@ Please send back:
   5607 exactly), and make sure you're actually driving, not in a menu. Then open **Diagnostics**
   (tray menu or Welcome page) and press **Run diagnostics**: it tests each step and tells you what to
   fix. Save the debug log afterwards, it includes the results.
-* **Triggers do nothing at all:** Diagnostics → **Test triggers (3 s, no game needed)**. L2 should get
-  stiff and R2 should vibrate. If not, Steam Input or DS4Windows is holding the controller.
+* **Diagnostics all green but still no game data:** the tray shows **Last game packet: never / Ns ago
+  from IP:port**, live. If it stays at "never" while you drive, the game isn't sending. Restart the game
+  after turning Data Out on, drive in free roam, try port **20777**, and check Resource Monitor
+  (Win+R → `resmon` → Network) for forzahorizon*.exe sending UDP. Diagnostics lists these steps too.
+* **Triggers do nothing at all:** Diagnostics → **Trigger test**: pick **Brake resistance** and
+  turn it **ON**. L2 should get stiff, and stay stiff until you turn it off. If not, Steam Input or
+  DS4Windows is holding the controller.
 * **Controller found but triggers do nothing:** check *Adaptive triggers enabled* in the tray menu,
   try USB instead of Bluetooth, and close Steam/DS4Windows.
 * In every case, **save the debug log first** (see above) before restarting, so we can see what happened.
