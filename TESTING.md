@@ -1,4 +1,4 @@
-# Testing Dash Commander 0.7.0-beta: checklist
+# Testing Dash Commander v0.7.1-beta: checklist
 
 Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
 a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
@@ -6,7 +6,7 @@ a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tabl
 Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
 
 ## 1. Install
-- [ ] Run **DashCommander-Setup-0.7.0-beta.exe**.
+- [ ] Run **DashCommander-Setup-0.7.1-beta.exe**.
       If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
       signed yet, so this is expected.)
 - [ ] Leave **Start with Windows** ticked and finish the installer.
@@ -47,8 +47,8 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
       click **Allow** (Private networks).
 - [ ] The dash should show speed, gear and RPM live while you drive.
 - [ ] Check the car name at the top. If it shows **"Car #1234"** or the wrong name, tap
-      **name this car** / **rename** and type the right name. Please note which car it was. (Not every
-      FH5 car is in the built-in list yet.)
+      **name this car** / **rename** and type the right name. Please note which car it was. (The FH5 list is new,
+      so a few names may be wrong.)
       The phone asks for a **6-digit pairing code** the first time you change something from it. The code
       is shown on the QR-code page on the PC, and in the tray menu under **Second screen → Pairing code**.
 
