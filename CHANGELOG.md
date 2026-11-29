@@ -35,6 +35,37 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.7.4-beta] - 2026-11-29
+
+### Changed
+- **Shift click replaces the gear-change thump.** At every gear change (up or down), the triggers give
+  one short, crisp click instead of a 90 ms push.
+  - Full-travel resistance spikes for 60 ms (default), then both triggers release completely for
+    25 ms. After that, the normal gas, progressive brake and ABS effects come straight back.
+  - The spike-then-release edge makes it a click. The redline buzz is a continuous vibration from
+    mid-travel, so the two feel clearly different.
+  - Only real gear changes count: forward gear to a different forward gear, up or down. Neutral
+    flicker is ignored (3 → N → 4 clicks once, 3 → N → 3 not at all). Going through reverse doesn't
+    click. At most one click per 120 ms.
+  - New settings:
+    - **Shift click** on/off;
+    - **strength**, 1-8 (default 8);
+    - **length**, 30-150 ms (default 60);
+    - **which triggers**: both (default), gas (R2) only or brake (L2) only.
+  - Presets:
+    - Default: 8 / 60 ms;
+    - Light: 5 / 50 ms;
+    - Feedback only: 8 / 60 ms;
+    - Sim (heavy): 8 / 70 ms.
+  - Old settings are migrated. On/off and strength carry over, and the old 90 ms default becomes the
+    new 60 ms click; other custom lengths are kept (clamped to 30-150 ms). Saved user presets with the
+    old keys are converted when applied.
+- The welcome page's trigger demo starts with two shift clicks.
+
+### Added
+- **Shift click** in the trigger test (Diagnostics page and tray): one click per second on the chosen
+  triggers until you turn it off. The strength comes from the resistance slider.
+
 ## [v0.7.3-beta] - 2026-11-29
 
 For testers whose Diagnostics are all green but who still get no game data. Also a new trigger test
@@ -210,7 +241,8 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - Dashboard layout shrink bug (the "shrink fix").
 - CI runs the tests in UTF-8 mode on Windows.
 
-[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.3-beta...HEAD
+[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.4-beta...HEAD
+[v0.7.4-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.3-beta...v0.7.4-beta
 [v0.7.3-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.2-beta...v0.7.3-beta
 [v0.7.2-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.1-beta...v0.7.2-beta
 [v0.7.1-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta.2...v0.7.1-beta
