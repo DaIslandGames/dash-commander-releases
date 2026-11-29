@@ -1,0 +1,115 @@
+# Changelog
+
+All notable changes to Dash Commander are documented here.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Versioning & releases
+
+One naming scheme for everything. The version lives in one place: `__version__` in
+`dashcommander/__init__.py`.
+
+| Thing | Scheme | Example |
+|---|---|---|
+| App version (`__version__`) | `MAJOR.MINOR.PATCH-beta` | `0.7.1-beta` |
+| Git tag | `vMAJOR.MINOR.PATCH-beta` | `v0.7.1-beta` |
+| Release title (both repos) | `Dash Commander vX.Y.Z-beta`, plus ` (latest beta)` on the newest and ` (superseded)` on all older ones | `Dash Commander v0.7.1-beta (latest beta)` |
+| Installer file | `DashCommander-Setup-X.Y.Z-beta.exe` | `DashCommander-Setup-0.7.1-beta.exe` |
+| In-app title (pages, tray, PWA, exe/installer info) | `Dash Commander vX.Y.Z-beta` | `Dash Commander v0.7.1-beta` |
+| Changelog heading | `## [vX.Y.Z-beta] - YYYY-MM-DD` | `## [v0.7.1-beta] - 2026-11-29` |
+
+How to bump:
+1. **Every update push bumps PATCH** (0.7.1 → 0.7.2). Bump MINOR for a bigger feature set (0.7.x →
+   0.8.0) and reset PATCH; MAJOR stays 0 until 1.0.
+2. Change `__version__`, the README title and TESTING.md installer name, and add a
+   `## [vX.Y.Z-beta]` section here (move items out of *Unreleased*) with a compare link at the bottom.
+3. Commit, push to `main`, and wait for a green build. Then tag `vX.Y.Z-beta` and push the tag.
+4. CI checks that the tag matches `__version__`, builds `DashCommander-Setup-X.Y.Z-beta.exe`, and
+   publishes it on both repos. The release notes come from this changelog section. The new release
+   is titled `(latest beta)` and all older ones are retitled `(superseded)`. Copy this file to the
+   public releases repo.
+5. `tests/test_version_and_fh5.py` fails if the versions disagree or if a stale or typed version
+   string is left in code.
+
+Note: `v0.7.0-beta.2` is the one tag outside this scheme (it predates it). It is kept as is; the app
+inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-0.7.0-beta.exe`.
+
+## [Unreleased]
+
+### Fixed
+- CI: release notes are read from the `## [vX.Y.Z-beta]` changelog heading, and the build fails if
+  that section is missing. (The v0.7.1-beta notes were set by hand after the build.)
+
+## [v0.7.1-beta] - 2026-11-29
+
+### Added
+- Forza Horizon 5 car names from a user-provided community list (ManteoMax's FH5 spreadsheet, supplied
+  by Roman): 894 FH5 car IDs are now in the bundled car list. Before this, about 85% of FH5 cars were
+  named by inference from FH4/Motorsport IDs; now every car in the list has a name.
+  The licence of this list has **not** been verified. Check it before a commercial release (see
+  THIRD_PARTY_LICENSES.md).
+- `tools/build_cardb.py --merge-fh5 <csv>` to refresh the FH5 table from a new export of the sheet.
+- CHANGELOG.md, and a test that keeps the app, installer and changelog versions in step.
+
+### Changed
+- Where the sheet and the permissively licensed FM/FH4 lists describe the same car, the sheet's FH5
+  naming is used (e.g. "1995 Nissan NISMO GT-R LM" instead of "1995 Nissan GTRLM").
+- Where the sheet gives one ID to two different cars, or its ID clearly points at a different car
+  than the FM/FH4 lists (a few blocks of shifted IDs in the sheet), the FM/FH4 name is kept.
+- Names you set with "name this car" still take priority over every bundled list.
+- The version now comes from one place, `dashcommander/__init__.py`. Page titles and headers (home,
+  dashboard, second-screen page), the PWA name, the tray tooltip and menu, the exe's file version, the
+  installer's version info and window title, and the GitHub release titles and notes all read it.
+  Before this, some of them still showed 0.7.0.
+- CI checks that a pushed tag matches the app version, and uses this changelog section as the release
+  notes.
+- One naming scheme for tags, release titles, installer names, in-app titles and changelog headings
+  (see *Versioning & releases* above). Older releases were retitled to match.
+
+## [v0.7.0-beta.2] - 2026-11-29
+
+Tester polish build for the first FH5 + DualSense test. Released as tag `v0.7.0-beta.2`; the app and
+installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
+
+### Added
+- First-run page: a "Which game are you playing?" picker (FH5 first, remembered; also in the tray under
+  **Game**), step-by-step FH5 Data Out instructions (Settings › HUD and Gameplay › Data Out On,
+  127.0.0.1, port 5607), and clear "waiting for game data" / "controller not found" status with hints
+  for USB, Bluetooth, Steam Input, DS4Windows, reWASD and HidHide.
+- One-click debug log: tray → **Save debug log for feedback (to Desktop)**, and **Copy / Save debug
+  log** on the welcome page. It includes version, settings (pairing tokens removed), controllers,
+  packet rate and recent errors.
+- **Import car list file…** on the welcome page. **Update car list** also accepts a file path or
+  `file://` URL.
+- TESTING.md: a plain-language checklist for testers.
+- reWASD and HidHide are detected as apps that may hold the controller.
+
+### Fixed
+- Launching a second copy no longer wipes the running copy's log; the previous run's log is kept as
+  `dashcommander.prev.log`.
+- A controller that can't be opened is logged once instead of every 2 seconds. A controller that keeps
+  failing is closed properly.
+- Damaged or out-of-range settings are repaired on load. An unreadable `settings.json` is kept as
+  `settings.json.bad` and defaults are used.
+- The chosen Horizon game is shown even before a car is detected.
+- Names from "name this car" survive a change of game choice.
+- Tests read and write files as UTF-8, so they pass on Windows.
+
+## [v0.7.0-beta] - 2026-11-29
+
+### Added
+- First beta: Forza telemetry driving DualSense / DualSense Edge adaptive triggers, tray app,
+  phone/tablet second screen (PWA) with QR code, `dashcommander.local` discovery and pairing,
+  car-name database, plugin-based game adapters and JSON dashboard layouts.
+- Windows installer (Inno Setup), built and tested in GitHub Actions on every push. Tag builds are
+  published as prereleases.
+- Dashboard edit mode on an 8×16 grid, with move, resize, swap and size presets.
+- Model S-style dashboard look and the purple/pink logo.
+
+### Fixed
+- Dashboard layout shrink bug (the "shrink fix").
+- CI runs the tests in UTF-8 mode on Windows.
+
+[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.1-beta...HEAD
+[v0.7.1-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta.2...v0.7.1-beta
+[v0.7.0-beta.2]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta...v0.7.0-beta.2
+[v0.7.0-beta]: https://github.com/DaIslandGames/dash-commander/releases/tag/v0.7.0-beta
