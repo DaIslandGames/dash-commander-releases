@@ -1,18 +1,79 @@
-# Testing checklist (beta 0.7.0)
+# Testing Dash Commander 0.7.0-beta: checklist
 
-Thanks for testing! Work through these steps and note anything that doesn't work as described.
+Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
+a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
 
-1. **Install.** Run `DashCommander-Setup-0.7.0-beta.exe` from the Releases page. If SmartScreen
-   warns you, click **More info**, then **Run anyway**.
-2. **Turn on Data Out in the game.**
-   - Forza Horizon: *Settings > HUD and Gameplay*. Set **Data Out: On**, **IP: 127.0.0.1**,
-     **Port: 5607**.
-   - Forza Motorsport: the same in *Settings > Gameplay & HUD*, plus **Data Out Packet Format: Dash**.
-3. **Connect the DualSense** over USB-C or Bluetooth. If the triggers do nothing, turn off Steam Input
-   for the game and close DSX or DS4Windows.
-4. **Drive.** "Waiting for game data" should turn green. Try braking hard, spinning the wheels and
-   shifting, and check that you feel the trigger effects.
-5. **Open the dash on your phone.** Right-click the tray icon, then **Second screen > Show on another
-   device (QR code)**. Scan the code with your phone camera while it's on the same Wi-Fi.
-6. **Report issues.** Right-click the tray icon, then **Save debug log for feedback (to Desktop)**.
-   Send that file along with a short description of what happened.
+Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
+
+## 1. Install
+- [ ] Run **DashCommander-Setup-0.7.0-beta.exe**.
+      If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
+      signed yet, so this is expected.)
+- [ ] Leave **Start with Windows** ticked and finish the installer.
+- [ ] A **Welcome** page opens in your browser. Dash Commander is now in the system tray (bottom right,
+      click the **^** arrow if you can't see the purple icon).
+
+## 2. Pick your game
+- [ ] On the Welcome page, under **Which game are you playing?**, click **Forza Horizon 5**.
+      (You can also change it later: right-click the tray icon → **Game**.) It's remembered.
+
+## 3. Connect the controller
+- [ ] Plug the DualSense in with a USB-C cable, **or** pair it over Bluetooth in Windows settings.
+- [ ] The Welcome page should say the controller is connected (green).
+      If it says **controller not found**, follow the hint on the page. The common fixes are:
+      * USB: use a data cable (some cables only charge) and try another port.
+      * Bluetooth: in Windows Bluetooth settings the controller should say "Connected", not just
+        "Paired". If it doesn't, remove it and pair it again (hold **Create + PS** until it flashes).
+      * Close **DS4Windows**, **reWASD**, or turn off Steam Input for Forza. These apps can lock the
+        controller so Dash Commander can't use it.
+
+## 4. Turn on Data Out in Forza Horizon 5
+- [ ] Start FH5, open **Settings → HUD and Gameplay**, scroll to the bottom and set:
+      * **Data Out**: **On**
+      * **Data Out IP Address**: **127.0.0.1**
+      * **Data Out IP Port**: **5607**
+- [ ] Get into a car and drive. The Welcome page's **waiting for game data** should turn green
+      within a few seconds.
+
+## 5. Feel the triggers
+- [ ] Press **Test triggers** on the Welcome page (or tray → **Test triggers**). You should feel each effect.
+- [ ] Drive: the gas (R2) should get stiffer, the brake (L2) should get firm and buzz under hard
+      braking (ABS), and R2 should rumble when the wheels spin and near the rev limit.
+- [ ] Try tray → **Adaptive triggers enabled** off and on. Off should make both triggers normal again.
+
+## 6. Dashboard on your phone (optional)
+- [ ] Right-click the tray icon → **Second screen → Show on another device (QR code)…**.
+- [ ] Scan the QR code with your phone camera and open the link. If Windows asks about the firewall,
+      click **Allow** (Private networks).
+- [ ] The dash should show speed, gear and RPM live while you drive.
+- [ ] Check the car name at the top. If it shows **"Car #1234"** or the wrong name, tap
+      **name this car** / **rename** and type the right name. Please note which car it was. (Not every
+      FH5 car is in the built-in list yet.)
+      The phone asks for a **6-digit pairing code** the first time you change something from it. The code
+      is shown on the QR-code page on the PC. You can also do the naming on the PC at
+      `http://127.0.0.1:8765/dash` (no code needed).
+
+## 7. Exit
+- [ ] Right-click the tray icon → **Exit**. The triggers should go back to normal.
+
+---
+
+## What to report
+Please send back:
+1. **The debug log.** Right-click the tray icon → **Save debug log for feedback (to Desktop)**. This
+   saves `DashCommander-debug-….txt` on your Desktop; just send that file. (Or on the Welcome page:
+   *Help & feedback* → **Copy debug log** and paste it into a message.)
+   It contains your settings, controller info and recent errors. It has no passwords or personal files.
+2. **What you were doing** when something went wrong (menu, driving, which car, USB or Bluetooth).
+3. **How the triggers felt**: too strong, too weak, or just right? Gas, brake, wheelspin buzz, and rev-limit buzz.
+4. **Car names** that were missing or wrong.
+5. A **photo or screenshot** if something looks broken.
+
+## Something went wrong
+* **Nothing happens / no tray icon:** run *Dash Commander* from the Start menu again. It opens the
+  Welcome page if it's already running.
+* **Still "waiting for game data":** check the three Data Out settings above (127.0.0.1 and 5607
+  exactly), and make sure you're actually driving, not in a menu.
+* **Controller found but triggers do nothing:** check *Adaptive triggers enabled* in the tray menu,
+  try USB instead of Bluetooth, and close Steam/DS4Windows.
+* In every case, **save the debug log first** (see above) before restarting, so we can see what happened.
