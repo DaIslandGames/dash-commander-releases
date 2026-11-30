@@ -1,4 +1,4 @@
-# Testing Dash Commander v0.7.4-beta: checklist
+# Testing Dash Commander v0.7.5-beta: checklist
 
 Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
 a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
@@ -6,7 +6,7 @@ a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tabl
 Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
 
 ## 1. Install
-- [ ] Run **DashCommander-Setup-0.7.4-beta.exe**.
+- [ ] Run **DashCommander-Setup-0.7.5-beta.exe**.
       If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
       signed yet, so this is expected.)
 - [ ] Leave **Start with Windows** and **Allow Dash Commander through Windows Firewall** ticked and
@@ -51,6 +51,12 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
       It should feel nothing like the longer rev-limit buzz. Tell us if it's too weak, too strong or
       too long (Settings: Shift click strength / length).
 - [ ] Try tray → **Adaptive triggers enabled**: turn it off, then on again. Off should make both triggers normal again.
+
+## 5b. Assetto Corsa / ACC (optional, experimental)
+- [ ] With Dash Commander running, start Assetto Corsa (or ACC) and go into a race. The game must
+      **not** crash on track load. Older betas could crash it here.
+- [ ] Drive. About 5 seconds after the track loads, the dash and the triggers should start working.
+      This plugin is experimental: tell us what works and what doesn't.
 
 ## 6. Dashboard on your phone (optional)
 - [ ] Right-click the tray icon → **Second screen → Show on another device (QR code)…**.
