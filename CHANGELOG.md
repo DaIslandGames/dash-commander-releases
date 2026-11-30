@@ -35,6 +35,42 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.7.5-beta] - 2026-11-29
+
+### Fixed
+- **Assetto Corsa crashed on track load while Dash Commander was running** (Steam AC, reported by a
+  tester).
+  - Root cause: the AC/ACC plugin opened the game's shared memory with
+    `mmap.mmap(-1, size, "Local\acpmf_physics")` (and `acpmf_static`). On Windows that call
+    *creates* the named map if it doesn't exist yet. Dash Commander polls on every Windows PC, so the
+    maps usually existed before AC started, with Dash Commander's sizes (800 / 820 bytes) and default
+    security. When AC loaded a track it got those smaller, already-existing maps and crashed writing
+    past their end.
+  - Confirmed by the tester's AC crash log (AC 1.16.4 x64, lotus_evora_gx). The crash stack is
+    `acs!SharedMemoryWriter::writeStatic (sharedmemorywriter.cpp:240)` ←
+    `SharedMemoryWriter::update (sharedmemorywriter.cpp:435)` ← `Game::update`. AC overran
+    `acpmf_static`, which Dash Commander had already created at only 820 bytes.
+  - Fix: the game's maps are never created or pre-sized, and `acpmf_graphics` is never touched. They
+    are opened read-only and only if they already exist
+    (`OpenFileMappingW(FILE_MAP_READ)` + `MapViewOfFile`, new `dashcommander/winshm.py`). The plugin
+    does nothing until the game process (acs.exe for AC, AC2-Win64-Shipping.exe for ACC) has been
+    running for 5 s.
+  - If the maps aren't there yet, it retries every 2 s. It releases them as soon as the game exits, so
+    a restarted game starts clean.
+  - It reads only the documented SPageFilePhysics / SPageFileStatic fields it uses (first 220 / 416
+    bytes, pack 4), never past the real end of a map. Read errors are caught inside the plugin, which
+    lets go and retries.
+- Audit of the other polling and shared-memory adapters: none of them touch shared memory (Project
+  CARS 2 / AMS2 and rFactor 2 / LMU are still placeholders). A test now fails the build if any code
+  creates a shared-memory map (`mmap.mmap(` / `CreateFileMapping`).
+
+### Added
+- Plugin API: `SharedMemoryReader` and `GameProcessWatch` (open-existing-only shared memory and a
+  game-process check) for future shared-memory plugins.
+
+The Assetto Corsa / ACC plugin is still **experimental**: it has not been tested with the real games
+yet. Please report how it behaves.
+
 ## [v0.7.4-beta] - 2026-11-29
 
 ### Changed
@@ -241,7 +277,8 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - Dashboard layout shrink bug (the "shrink fix").
 - CI runs the tests in UTF-8 mode on Windows.
 
-[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.4-beta...HEAD
+[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.5-beta...HEAD
+[v0.7.5-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.4-beta...v0.7.5-beta
 [v0.7.4-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.3-beta...v0.7.4-beta
 [v0.7.3-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.2-beta...v0.7.3-beta
 [v0.7.2-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.1-beta...v0.7.2-beta
