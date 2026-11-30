@@ -1,4 +1,4 @@
-# Testing Dash Commander v0.7.5-beta: checklist
+# Testing Dash Commander v0.7.6-beta: checklist
 
 Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
 a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
@@ -6,11 +6,14 @@ a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tabl
 Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
 
 ## 1. Install
-- [ ] Run **DashCommander-Setup-0.7.5-beta.exe**.
+- [ ] Run **DashCommander-Setup-0.7.6-beta.exe**.
       If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
       signed yet, so this is expected.)
 - [ ] Leave **Start with Windows** and **Allow Dash Commander through Windows Firewall** ticked and
       finish the installer. Windows asks for permission once for the firewall: click **Yes**.
+- [ ] If the installer shows **Install the ViGEmBus driver** (only when it isn't installed yet), leave it
+      ticked and click **Yes** at the admin prompt. It lets the DualSense work as an Xbox controller in
+      games that don't support it (see 5c).
 - [ ] A **Welcome** page opens in your browser. Dash Commander is now in the system tray (bottom right,
       click the **^** arrow if you can't see the purple icon).
 
@@ -57,6 +60,26 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
       **not** crash on track load. Older betas could crash it here.
 - [ ] Drive. About 5 seconds after the track loads, the dash and the triggers should start working.
       This plugin is experimental: tell us what works and what doesn't.
+
+## 5c. Microsoft Store / Xbox app Forza with a DualSense (new in 0.7.6)
+Only if you have the **Store / Xbox app (Game Pass)** version of Forza Horizon 5 (or another Store game).
+- [ ] Start the game with the DualSense connected. Within a few seconds the tray should show
+      **Xbox controller: on (player 1)** and you may hear the Windows "device connected" sound.
+- [ ] The game should now **recognise the controller**: menus respond, Xbox button prompts, driving works.
+- [ ] Open **Diagnostics** (tray) → **Run diagnostics**. The **Xbox controller translation** line should
+      say the driver is installed and the virtual controller is connected and receiving input. The
+      **Xbox controller** section shows the same, live.
+- [ ] Check every control: sticks, L2/R2 (analog), L1/R1, Cross/Circle/Square/Triangle, D-pad,
+      Options (pause menu), Create / touchpad click (Back/View), stick clicks, PS (Guide / Game Bar).
+- [ ] **Rumble:** crash into something. The DualSense should rumble, and the adaptive triggers should
+      still work at the same time.
+- [ ] **Double input?** If one press does two things (the game sees both controllers), report it, then
+      Diagnostics → Xbox controller → set this game to **Always off**.
+- [ ] Close the game. The tray goes back to **Xbox controller: auto (idle)** within a few seconds.
+- [ ] If Diagnostics says the driver is missing: click **Install driver (admin)**, accept the prompt,
+      restart the game. Tell us if that failed.
+- [ ] **Steam** Forza: nothing changes. The tray should say **auto (idle)** while it runs (Steam Forza
+      reads the DualSense itself).
 
 ## 6. Dashboard on your phone (optional)
 - [ ] Right-click the tray icon → **Second screen → Show on another device (QR code)…**.
