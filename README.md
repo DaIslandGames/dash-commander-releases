@@ -1,4 +1,4 @@
-# Dash Commander v0.7.4-beta
+# Dash Commander v0.7.5-beta
 
 Dash Commander is a small Windows tray app for racing games such as Forza Horizon and Forza Motorsport.
 It turns the game's telemetry into **DualSense / DualSense Edge adaptive-trigger effects** (brake weight,
@@ -7,9 +7,9 @@ on a phone, tablet or second screen.
 
 This repo only hosts the installer downloads. The source code is private.
 
-**Status:** beta, release `v0.7.4-beta`. Expect rough edges, and please report anything odd. What changed: [CHANGELOG.md](CHANGELOG.md).
+**Status:** beta, release `v0.7.5-beta`. Expect rough edges, and please report anything odd. What changed: [CHANGELOG.md](CHANGELOG.md).
 
-**Latest download:** [Dash Commander v0.7.4-beta](../../releases/tag/v0.7.4-beta) → **DashCommander-Setup-0.7.4-beta.exe**. The newest release is always the one marked **(latest beta)**; older ones say **(superseded)**.
+**Latest download:** [Dash Commander v0.7.5-beta](../../releases/tag/v0.7.5-beta) → **DashCommander-Setup-0.7.5-beta.exe**. The newest release is always the one marked **(latest beta)**; older ones say **(superseded)**.
 
 ## Requirements
 
@@ -19,7 +19,7 @@ This repo only hosts the installer downloads. The source code is private.
 
 ## Install
 
-1. Go to the [Releases page](../../releases) and download **DashCommander-Setup-0.7.4-beta.exe** from the newest release, **Dash Commander v0.7.4-beta (latest beta)**.
+1. Go to the [Releases page](../../releases) and download **DashCommander-Setup-0.7.5-beta.exe** from the newest release, **Dash Commander v0.7.5-beta (latest beta)**.
 2. Run it. You don't need admin rights to install. Leave **Allow Dash Commander through Windows
    Firewall** ticked: Windows asks for permission once (click **Yes**) so the game can reach the app.
 3. **Windows SmartScreen warning is expected.** The installer isn't code-signed yet, so Windows may
