@@ -35,6 +35,48 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.7.6-beta] - 2026-11-30
+
+### Added
+- **DualSense / DualSense Edge → virtual Xbox 360 controller translation** (ViGEmBus), for games that
+  don't read the DualSense, such as the **Microsoft Store / Xbox app version of Forza**. Windows is
+  inconsistent about which games see a DualSense natively; this makes those games work out of the box.
+  - Report-driven: each DualSense input report (USB 0x01, Bluetooth 0x31, and the Bluetooth "simple"
+    0x01 report) is parsed and sent to the virtual pad straight away, on its own input thread.
+  - Mapping: Cross/Circle/Square/Triangle → A/B/X/Y, L1/R1 → LB/RB, L2/R2 → analog LT/RT, sticks
+    1:1 with Y flipped for Xbox (no added deadzone, the game applies its own), stick clicks, D-pad,
+    Options → Start, Create and touchpad click → Back, PS → Guide.
+  - **Rumble forwarding:** the game's Xbox rumble (ViGEm notification) goes to the DualSense motors
+    through the single output writer, in the same report as the trigger effects, so the two never
+    fight. The motor bits are only set while translation is active; in direct mode games keep their
+    own DualSense rumble.
+  - **Modes:** Auto (default) creates the virtual controller only while a game that needs it is running
+    (installed under WindowsApps / XboxGames). Steam Forza and other native-DualSense or unknown games
+    stay direct, so they don't get double input. Also On / Off, plus per-game overrides keyed by exe
+    name (`xinput_mode`, `xinput_overrides`). Tray → **Xbox controller** submenu; Diagnostics has a
+    live **Xbox controller** section and a new check.
+  - **Driver:** the installer bundles the official signed **ViGEmBus 1.22.0** setup (SHA-256 pinned
+    and Authenticode-checked in CI) and installs it silently only when it's missing (one admin
+    prompt, new "Controller" task). If the driver is missing or too old, the tray and Diagnostics say
+    so and offer a one-click **Install driver** (admin). Uninstalling leaves the driver installed on
+    purpose: it's a shared driver that DS4Windows, DSX and others use.
+  - **Client:** our own `ctypes` bindings to ViGEmClient.dll, which CI builds from the MIT source at a
+    pinned commit. We don't use the vgamepad package, because its setup.py runs the driver installer
+    during `pip install`.
+  - **Hiding the real DualSense:** this isn't possible without another driver (HidHide). Dash Commander
+    detects HidHide and explains how to use it with the triggers still working. That's why Auto
+    translates only for games known to ignore the DualSense.
+  - **Conflicts:** a tray warning when DS4Windows, DSX, DualSenseY, reWASD or Steam is running while the
+    virtual controller is on, since they create virtual controllers too.
+- CI: an optional end-to-end smoke test installs the bundled driver on the build machine, sends mapped
+  DualSense reports through a virtual pad, reads them back with XInput and checks that rumble comes
+  back (`tools/vigem_smoke.py`).
+
+### Notes
+- ViGEmBus and ViGEmClient are archived upstream. They're used for the beta only and **will be
+  replaced before the Steam release** (docs/ROADMAP.md, THIRD_PARTY_LICENSES.md).
+- Not yet tested with a real DualSense on the Store version of FH5. Please follow TESTING.md 5c.
+
 ## [v0.7.5-beta] - 2026-11-29
 
 ### Fixed
@@ -277,7 +319,8 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - Dashboard layout shrink bug (the "shrink fix").
 - CI runs the tests in UTF-8 mode on Windows.
 
-[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.5-beta...HEAD
+[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.6-beta...HEAD
+[v0.7.6-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.5-beta...v0.7.6-beta
 [v0.7.5-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.4-beta...v0.7.5-beta
 [v0.7.4-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.3-beta...v0.7.4-beta
 [v0.7.3-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.2-beta...v0.7.3-beta
