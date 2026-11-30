@@ -1,4 +1,4 @@
-# Testing Dash Commander v0.7.6-beta: checklist
+# Testing Dash Commander v0.8.0-beta: checklist
 
 Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
 a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
@@ -6,7 +6,7 @@ a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tabl
 Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
 
 ## 1. Install
-- [ ] Run **DashCommander-Setup-0.7.6-beta.exe**.
+- [ ] Run **DashCommander-Setup-0.8.0-beta.exe**.
       If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
       signed yet, so this is expected.)
 - [ ] Leave **Start with Windows** and **Allow Dash Commander through Windows Firewall** ticked and
@@ -80,6 +80,46 @@ Only if you have the **Store / Xbox app (Game Pass)** version of Forza Horizon 5
       restart the game. Tell us if that failed.
 - [ ] **Steam** Forza: nothing changes. The tray should say **auto (idle)** while it runs (Steam Forza
       reads the DualSense itself).
+
+## 5d. Shortcut, double input and conflicting apps (new in 0.8.0)
+
+**PS + Create shortcut** (needs the ViGEmBus driver)
+- [ ] In a game, hold **PS + Create** for 2 seconds. The lightbar flashes green (Xbox controller on) or
+      amber (off), the controller pulses, and a tray message says which. Do it again: it switches back.
+- [ ] Holding the combo must not open the Xbox Game Bar or the game's Back/View menu. Let go after 1 s:
+      nothing happens at all.
+- [ ] Restart the game: the last choice is remembered (unless *Remember shortcut choice per game* is off
+      in tray → Xbox controller).
+- [ ] Without the driver installed: the lightbar flashes red and the tray says to install the driver.
+
+**Double-input question**
+- [ ] With **Steam** Forza running, set tray → Xbox controller → **On**. Within a few seconds a window
+      asks "Double input detected in Forza Horizon … - turn translation off for this game?". Try **Yes**
+      (it turns off for that game) and, another time, **No** (it never asks again for that game).
+- [ ] Tell us if it ever asks when nothing was doubled (false alarm).
+
+**Conflicting apps window**
+- [ ] Start DSX or DS4Windows, then start Dash Commander. Within a few seconds **one** window should list
+      it, with why it conflicts.
+- [ ] **Close it** closes the app normally. If it stays open, **Force close** appears and asks first.
+- [ ] Run the app as administrator and try again. The window should say so and offer **Close as
+      administrator**.
+- [ ] **Don't ask again for DSX**: restart Dash Commander. No window for DSX.
+- [ ] Start a game with a conflicting app running: the window appears again (unless ignored).
+
+## 5e. Beta settings stats (new in 0.8.0)
+- [ ] First start of the new build: after a few seconds a **"Help tune the trigger feel?"** Yes/No window
+      lists exactly what would be sent. Pick either. It should not ask again on the next start.
+- [ ] Settings page → **Help tune the triggers**: the switch matches your answer. *What exactly is sent?*
+      shows the same text. Server should say *configured* (or *not configured* in a local build).
+- [ ] With sharing on, drive for a few minutes, then **View what's shared**: your tester ID, your
+      settings snapshot and the rows waiting to be sent. Time only grows while you're driving (not in
+      menus, paused or parked).
+- [ ] Change a trigger setting, drive again: a `setting_changes` row appears in *View what's shared*.
+- [ ] Drive 10+ minutes, then stop for 5 minutes (or exit): the page asks **How did the triggers feel?**
+      (1–5, *Not now*, *Don't ask again*). It asks at most once a day.
+- [ ] Turn sharing off: *waiting to send* drops to 0. **Delete my shared data** says it was deleted.
+- [ ] Tray → **Beta settings stats** has the same switch, *View what's shared…* and *Delete my shared data…*.
 
 ## 6. Dashboard on your phone (optional)
 - [ ] Right-click the tray icon → **Second screen → Show on another device (QR code)…**.

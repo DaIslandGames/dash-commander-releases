@@ -35,6 +35,86 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.8.0-beta] - 2026-11-30
+
+A bigger feature release: a startup conflict scan, a PS + Create shortcut for the Xbox controller,
+double-input detection, and opt-in anonymous beta settings stats.
+
+### Added
+- **Startup conflict scan.** When Dash Commander starts, and again when a game starts (game data begins
+  or the Xbox-controller scanner sees a game), it looks for programs that fight over the DualSense:
+  DSX, DS4Windows, reWASD, DualSenseY, Forza Helper, Steam (Steam Input) and HidHide's settings window.
+  Anything it finds is listed in **one** window (a small Edge app window, or a browser tab if Edge is
+  missing) that says why each one conflicts. Each item has **Close it** and **Don't ask again for
+  <app>**; the window also has **Close all**, **Ignore (this time)** and **Scan again**. Also in
+  tray → **Conflicting apps**.
+  - Nothing is closed without consent. **Close it** first asks the app to close normally (WM_CLOSE to
+    its windows, the same as Exit). If it's still running, the window offers **Force close**, which
+    only runs after you confirm it.
+  - Apps running as administrator: Windows doesn't let a normal app close them. The window explains
+    this and offers **Close as administrator** (one Windows prompt; force only if you also confirm).
+  - **Close all** never closes Steam (that would close your Steam games too) or HidHide's settings
+    window, and skips anything marked "Don't ask again".
+  - The new setting **Automatically close conflicting apps** is off by default (tray → Conflicting apps,
+    or in the window). When on, apps are only asked to close normally: never force-closed, never Steam,
+    never anything marked "Don't ask again". Whatever doesn't close is still listed in the window.
+  - Settings: `conflicts_auto_close` (default false), `conflicts_never_ask` (list of app ids). The
+    existing `notify_conflicts` turns the scan window off entirely.
+- **PS + Create shortcut:** hold both for 2 s to switch the Xbox-controller translation on or off for
+  the running game.
+  - Confirmation: a lightbar flash (green = on, amber = off) plus a short rumble pulse, and a tray
+    message. If the ViGEmBus driver is missing, the lightbar flashes red and the tray points to
+    **Install driver**. Without a running game, or with Xbox controller mode Off, it flashes amber and
+    explains why.
+  - New setting **Remember shortcut choice per game** (default on) saves the choice as that game's
+    per-game override; off = this session only. Another new setting turns the shortcut off (default
+    on). Both are in tray → Xbox controller.
+  - While the combo is held (until both buttons are released), Guide and Back are kept off the virtual
+    pad. A hold given up before 2 s sends nothing.
+  - DualSense input is now read whenever the shortcut is enabled (not only while translating).
+  - A per-game **Off** now also applies in global **On** mode (Off stays the master switch).
+- **Double-input detection:** while translation is active, Dash Commander asks once per game session
+  (tray message + small window) *"Double input detected in <game> - turn translation off for this
+  game?"*. **Yes** = per-game override Off; **No** = don't ask again for that game
+  (`xinput_double_input_never`). Signals, chosen for few false alarms:
+  - The running game reads the DualSense natively (non-Store Forza) and translation was forced on.
+  - Another XInput controller is connected besides ours **and** an app that makes virtual pads (Steam,
+    DSX, DS4Windows, reWASD, DualSenseY) is running.
+  - Not implemented: detecting that the game itself writes DualSense output reports. Windows gives no
+    user-mode way to see another process's HID output writes, and the DualSense has no readable
+    "current output state". Documented in README.
+- **Beta settings stats (opt-in, anonymous).** So Roman can see which trigger settings testers drive
+  with and like compared with the default. **Off by default**: a one-time Yes/No prompt (full plain-language
+  list of what's sent), plus a switch on the settings page (**Help tune the triggers**) and in tray →
+  **Beta settings stats**. Details in `PRIVACY.md`.
+  - Sends only: random tester ID, app version, game, car class/PI, a canonical snapshot of every trigger
+    setting + its hash, built-in preset name (own preset names are not sent), seconds driven per exact
+    settings combination (only while game data is flowing and the car is moving), session count,
+    settings-change events (from → to, time on the old settings) and an optional 1–5 rating.
+  - "How did it feel?" after sessions of 10+ minutes, at most once a day, *Not now* / *Don't ask again*.
+  - **View what's shared** (local JSON preview of every queued row) and **Delete my shared data**
+    (server-side delete by tester ID via `delete_my_data`, retried if offline; local queue cleared).
+  - Rows queue in `beta_telemetry_queue.jsonl` (capped) and upload at session end, exit and every 15 min
+    to Supabase's REST API with the public key; exponential backoff, never blocks the UI or crashes on
+    network errors. No endpoint configured = local only, UI says "not configured".
+  - Backend: `backend/supabase/schema.sql` (insert-only RLS for the public key, `delete_my_data` RPC,
+    `settings_leaderboard` / `settings_switches` / `tester_overview` views with diff vs. the baseline)
+    and a step-by-step `backend/supabase/README.md`. CI bakes `SUPABASE_URL` / `SUPABASE_ANON_KEY`
+    secrets into the build when present (`tools/write_build_defaults.py`).
+
+### Known gaps
+- **PS before Create can leak a brief Guide press.** Guide/Back are hidden only once both buttons are
+  down; pressing PS noticeably before Create sends a short Guide press to the game (may open Game Bar).
+  Press both together.
+- **Double-input heuristic (a) skipped:** "the game writes its own DualSense output reports" can't be
+  seen from user mode on Windows.
+- After a shortcut flash the lightbar returns to default blue (the previous colour can't be read).
+- **Untested on real hardware** (CI and tests use mocked HID / XInput / ViGEm): combo timing on a real
+  DualSense; lightbar + rumble flash over USB and Bluetooth; Guide/Back suppression in game; XInput
+  slot detection with Steam Input / DSX / DS4Windows; double-input false alarms on real setups
+  (incl. Store FH5); the red driver-missing flash; closing real DSX / DS4Windows / elevated apps from
+  the conflict window; beta stats upload from an installed build to the live Supabase project.
+
 ## [v0.7.6-beta] - 2026-11-30
 
 ### Added
@@ -319,7 +399,8 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - Dashboard layout shrink bug (the "shrink fix").
 - CI runs the tests in UTF-8 mode on Windows.
 
-[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.6-beta...HEAD
+[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.8.0-beta...HEAD
+[v0.8.0-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.6-beta...v0.8.0-beta
 [v0.7.6-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.5-beta...v0.7.6-beta
 [v0.7.5-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.4-beta...v0.7.5-beta
 [v0.7.4-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.3-beta...v0.7.4-beta
