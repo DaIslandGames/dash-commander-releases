@@ -1,0 +1,78 @@
+# Post a Discord embed to the #releases webhook when a GitHub Release is published.
+# Uses the release page URL (html_url), never a direct asset / .exe link.
+# The webhook URL lives in the DISCORD_RELEASES_WEBHOOK repo secret — do not log it.
+name: Announce release on Discord
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    name: Post to Discord #releases
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post release embed
+        env:
+          DISCORD_RELEASES_WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          webhook = (os.environ.get("DISCORD_RELEASES_WEBHOOK") or "").strip()
+          if not webhook:
+              print("DISCORD_RELEASES_WEBHOOK is not set", file=sys.stderr)
+              sys.exit(1)
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as fh:
+              release = json.load(fh)["release"]
+
+          title = (release.get("name") or release.get("tag_name") or "New release")[:256]
+          url = release.get("html_url") or ""
+          body = release.get("body") or ""
+          limit = 3500
+          if len(body) > limit:
+              body = body[:limit].rstrip() + "\n…"
+          if not body:
+              body = f"New release published: {title}"
+
+          payload = {
+              "username": "Dash Commander Releases",
+              "allowed_mentions": {"parse": []},
+              "embeds": [
+                  {
+                      "title": title,
+                      "url": url,
+                      "description": body,
+                      "color": 0xA855F7,
+                      "footer": {"text": "Dash Commander"},
+                  }
+              ],
+          }
+          data = json.dumps(payload).encode("utf-8")
+          req = urllib.request.Request(
+              webhook,
+              data=data,
+              method="POST",
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "DashCommander-Releases-Workflow",
+              },
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  print(f"Discord webhook responded {resp.status}")
+          except urllib.error.HTTPError as exc:
+              print(f"Discord webhook failed: HTTP {exc.code}", file=sys.stderr)
+              sys.exit(1)
+          except urllib.error.URLError:
+              print("Discord webhook failed: network error", file=sys.stderr)
+              sys.exit(1)
+          PY
