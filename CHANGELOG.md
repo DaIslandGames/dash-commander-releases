@@ -29,6 +29,66 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ### Fixed
 
+## [v0.8.4-beta] - 2026-12-04
+
+Layout orientation and a larger dash grid, a fix for custom layouts created on a second screen,
+throttle start-zone sliders, and a single first-run setup wizard. Weekly releases are now on
+Fridays.
+
+### Added
+- **First-run setup is one window.** The existing step-by-step setup wizard now starts with the
+  beta license key, then data sharing (settings stats and crash-report explanation, both off
+  unless you opt in), then conflicting apps (the same list and actions as the conflicts window;
+  skipped automatically when none are running), then the usual controller / games / Data Out /
+  packets / Xbox translation / dash steps, and ends with an update check. Back/Next and
+  "Step X of N"; the key step cannot be skipped. Existing installs that already have a key and
+  have answered data-sharing consent are not shown the wizard again after an update. Later
+  prompts (conflicts at game start, updates, crash reports) queue one at a time and never
+  overlap. Controller, game and Data Out setup remains available from the tray.
+- Tray **Second screen → Open dash preview…** opens the local dash (and the layout editor) in an
+  app window. **Open dash in browser (this PC as a second screen)** is the explicit browser path
+  for using a browser on this PC as a second screen. Phones and tablets still open the LAN dash
+  in their own browser.
+- **Layout orientation.** When creating a custom dash layout you pick Portrait or Landscape; the editor
+  grid and preview follow that choice. Every profile has an orientation marker (`portrait`,
+  `landscape`, or `both` for built-ins that still adapt to the device). The marker shows as a small
+  badge in the profile list on the dash and in the editor. Existing layouts without the field get a
+  sensible default (from the grid, or `both` if they already have a landscape arrangement); nothing
+  is dropped, and settings / layout JSON import still works.
+- **Throttle start zone.** Two new trigger tunables: start-zone length (default 15 % of travel) and
+  start-zone resistance (percent of max trigger strength). On **Sim (heavy)** the first 15 % of
+  throttle travel uses a light 10 % tick, then blends smoothly into the rest of the heavy curve so
+  there is no sudden wall. **Default**, **Light** and **Feedback only** leave start-zone resistance
+  at 0, so their existing free first travel is unchanged. Already-saved Sim-like setups pick up
+  15 % / 10 % on upgrade; Default-like setups keep a free start.
+
+### Changed
+- **Local UI opens in standalone app windows**, not the default browser: settings, setup wizard,
+  license, updates, conflicting apps, crash reports, diagnostics, the second-screen QR page,
+  the local dash preview, and "View what's shared". If that kind of window is already open, it
+  is focused instead of opening a second one. The browser is used only for the LAN dash on
+  another device, the explicit "Open dash in browser" tray item, true external links (GitHub
+  release page, Discord), or when the app window cannot start (the reason is logged).
+- **Larger short axis on the dash grid.** Portrait is now 10×16 (was 8×16); landscape is 16×10
+  (was 16×8). Existing layouts load in place: widgets are not shifted or clipped, and the two new
+  cells are just extra room.
+
+### Fixed
+- **Remind me later** on the update prompt now closes the window immediately (and, as the last
+  step of the setup wizard, finishes the wizard). The existing snooze interval is still
+  recorded, so the prompt does not reappear right away. (The API already saved the reminder;
+  the page never called ``window.close()`` after a successful response.)
+- First-run data sharing is a themed wizard step, the same style as the other steps, instead of
+  a native Windows MessageBox that looked different and could stack on top of the other windows.
+- **Custom layouts created on a second screen (phone / Surface / any LAN browser) no longer vanish.**
+  If the device was not paired, hitting Done used to write only to that browser's local storage,
+  close the editor as if the layout was saved, then reload from the PC — which never had it — and
+  fall back to Default. All the work was lost. The editor now saves only to the PC, shows a visible
+  Saved / Unsaved / Saving… / Save failed status, keeps an unsaved draft on the device if a save
+  fails, and asks you to pair (with the 6-digit code) instead of silently dropping the layout.
+  After a successful save the profile is in `%APPDATA%\DashCommander\layouts\`, shows up on every
+  screen, and is still there after a restart.
+
 ## [v0.8.3-beta] - 2026-12-02
 
 License activation survives updates, and a failed license check no longer locks a valid tester.
@@ -504,6 +564,7 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - CI runs the tests in UTF-8 mode on Windows.
 
 [Unreleased]: https://github.com/DaIslandGames/dash-commander-releases/releases
+[v0.8.4-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.4-beta
 [v0.8.3-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.3-beta
 [v0.8.2-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.2-beta
 [v0.8.1-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.1-beta
