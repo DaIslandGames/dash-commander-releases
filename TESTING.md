@@ -1,4 +1,4 @@
-# Testing Dash Commander v0.8.0-beta: checklist
+# Testing Dash Commander v0.8.3-beta: checklist
 
 Thanks for testing! This takes about 15 minutes. You need: the Windows PC with **Forza Horizon 5**,
 a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tablet on the same Wi-Fi.
@@ -6,7 +6,7 @@ a **DualSense** or **DualSense Edge** controller, and (optional) a phone or tabl
 Tick each box as you go. If anything goes wrong, skip to **"Something went wrong"** at the bottom.
 
 ## 1. Install
-- [ ] Run **DashCommander-Setup-0.8.0-beta.exe**.
+- [ ] Run **DashCommander-Setup-0.8.3-beta.exe**.
       If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. (The beta isn't
       signed yet, so this is expected.)
 - [ ] Leave **Start with Windows** and **Allow Dash Commander through Windows Firewall** ticked and
@@ -14,8 +14,13 @@ Tick each box as you go. If anything goes wrong, skip to **"Something went wrong
 - [ ] If the installer shows **Install the ViGEmBus driver** (only when it isn't installed yet), leave it
       ticked and click **Yes** at the admin prompt. It lets the DualSense work as an Xbox controller in
       games that don't support it (see 5c).
-- [ ] A **Welcome** page opens in your browser. Dash Commander is now in the system tray (bottom right,
-      click the **^** arrow if you can't see the purple icon).
+- [ ] A **license** page opens first. Enter your key in the form ``DC-XXXX-XXXX-XXXX-XXXX``.
+      If you need a key, ask the developer on [Discord](https://discord.gg/JAGbraKUnX).
+      A typo is rejected and the app stays locked until a valid key is entered. Each key works on
+      2 PCs. After a valid key, the app can keep running offline for about 7 days.
+- [ ] After a valid key, the **setup wizard** opens (you can skip it; tray → **Setup wizard…**
+      reopens it). Dash Commander is now in the system tray (bottom right, click the **^** arrow
+      if you can't see the purple icon).
 
 ## 2. Pick your game
 - [ ] On the Welcome page, under **Which game are you playing?**, click **Forza Horizon 5**.
@@ -121,6 +126,128 @@ Only if you have the **Store / Xbox app (Game Pass)** version of Forza Horizon 5
 - [ ] Turn sharing off: *waiting to send* drops to 0. **Delete my shared data** says it was deleted.
 - [ ] Tray → **Beta settings stats** has the same switch, *View what's shared…* and *Delete my shared data…*.
 
+## 5f. Crash reports
+If Dash Commander closes unexpectedly, the next start should show **"Dash Commander closed unexpectedly"**
+with **Copy report**, **Open folder**, **Send report** and **Dismiss**. You can also open the same
+kind of report any time: tray → **Report a problem…**. Nothing is sent unless you click **Send report**.
+- [ ] If you have a crash (or after **Report a problem…**): **"Dash Commander closed unexpectedly"**
+      (or **"Report a problem"**) opens with those four actions.
+- [ ] **Copy report** → paste into Notepad: starts with `**Dash Commander crash report**`, shows the
+      version, Windows version, controller and connection, translation state, game, features, the
+      traceback and log lines. Your user name, PC name, IPs (`<lan-ip>`) and serials must **not** appear.
+- [ ] **Open folder** opens `%APPDATA%\DashCommander\crashes`.
+- [ ] **Send report** with beta stats **off**: it asks "Send just this one?"; Yes sends it, and beta stats
+      stay off. With beta stats **on** it sends straight away.
+- [ ] **Dismiss**, restart: no window.
+- [ ] Tray → **Report a problem…** opens the same window titled "Report a problem" with the log and a
+      settings summary.
+- [ ] You can paste a copied report into Discord **#bug-reports**.
+## 5g. ABS pulse, traction grain and shift light
+
+You need a DualSense and either **Forza Horizon 4, 5 or 6** with Data Out on, or **Assetto Corsa**
+(shared memory). Settings are on the welcome / dashboard settings page; each of these has an on/off
+switch and a 0–100 % strength slider (defaults: ABS 60 %, traction 50 %, shift light on).
+
+**ABS pulse (brake / L2)**
+- [ ] Brake hard enough to lock a wheel (or use a car/tyre combo that ABS-locks easily). L2 should
+      keep its weighted pedal feel and *pulse* quickly (~20-30 Hz) while the tyres are locked.
+- [ ] The pulse must stop the moment the tyres grip again — no lingering buzz after the lock-up.
+- [ ] Turn **ABS pulse** off: L2 is a progressive brake only, even when a wheel locks. Set strength
+      to 0 %: same. Turn it back on and try 30 % vs 100 %: the pulse should be obviously milder / stronger.
+
+**Traction-loss grain (throttle / R2)**
+- [ ] Floor it in a low gear (or cut traction control) so the driven wheels spin. R2 should feel
+      slightly looser than the normal gas resistance, with a light grainy vibration that gets
+      stronger the more the wheels spin — not the old hard chatter.
+- [ ] Ease off until the wheels just barely hold: the grain should fade smoothly, without flickering
+      on and off at the threshold.
+- [ ] Turn **Traction-loss feedback** off, or drop strength to 0 %: only the normal gas resistance.
+
+**Shift light (lightbar)**
+- [ ] While you drive, the lightbar should move green → amber → red as RPM rises, and *flash red*
+      right at redline (~97 % of max RPM).
+- [ ] Hold **PS + Create** for 2 s (Xbox controller shortcut). The confirmation flash (green / amber
+      / red) wins for a moment, then the shift light comes back at the current RPM colour — it must
+      **not** stick on blue afterwards.
+- [ ] Turn **Shift light** off: the lightbar goes back to the default blue and stays there (aside
+      from confirmation flashes).
+
+**Priority and games**
+- [ ] A gear change during ABS or wheelspin still gives the crisp shift click on both triggers, then
+      the ABS / traction effect returns immediately.
+- [ ] Trigger test (Diagnostics) is still a toggle: it stays on until you turn it off.
+- [ ] If you have Assetto Corsa: the same three effects should work (ABS also when the game's own
+      ABS light is on). The game must not crash on track load (we only open shared memory, never create it).
+- [ ] Please note how 60 % ABS and 50 % traction feel, and whether you'd raise or lower them.
+
+## 5h. Setup wizard, updates, panic and presets
+
+**Setup wizard**
+- [ ] First launch (after a valid license key), or tray → **Setup wizard…**, opens the setup wizard,
+      not just the old four-step welcome card. You can skip it; after Skip or Finish it should not
+      auto-open again, but the tray item still reopens it.
+- [ ] Controller step: with a DualSense (or Edge) on USB or Bluetooth, it should show the model and
+      connection. Unplug and it should notice within a couple of seconds (the page polls).
+- [ ] Games step: installed FH4 / FH5 / FH6 (Steam and/or Microsoft Store / Xbox app) and Assetto
+      Corsa / ACC should be listed if they are actually installed. Please note any miss.
+- [ ] Data Out step: it should show this PC's LAN IP and port **5607**, and for a Store / Xbox app
+      game it should mention the loopback vs LAN-IP note. Set Data Out in the game to that IP and
+      port; the "waiting for packets…" step should turn green when telemetry arrives.
+- [ ] Translation, conflict scan, beta-stats consent (same wording as before, still off unless you
+      say yes) and the dash QR / URL should all be present and accurate.
+
+**Auto-updater**
+- [ ] Tray → **Check for updates…** opens the update window and talks to the public releases repo.
+      If you are already on the newest build it should say so. If a newer tag exists, you should
+      see the notes and the four buttons.
+- [ ] **View release page** opens the GitHub *release page* (a `/releases/tag/…` URL), not a direct
+      download of the exe.
+- [ ] If the release has a SHA-256 (SHA256SUMS.txt or a SHA-256 line in the notes), **Update now**
+      is enabled. Clicking it should download, verify, run the installer silently, then relaunch
+      Dash Commander. If there is no checksum, Update now stays disabled / refuses to install.
+- [ ] **Skip this version** and **Remind later** should stop the tray notice as described. Turning
+      **Check for updates automatically** off in the tray or settings should stop background checks.
+      Going offline should not crash the app (the window can say it couldn't reach the repo).
+- [ ] Dash Commander must not install an update unless you click **Update now**.
+
+**Panic**
+- [ ] Default hotkey **Ctrl+Alt+P** (with the app in the tray, even if another window is focused)
+      instantly kills both trigger effects and rumble, flashes the lightbar red, and shows a tray
+      toast "Triggers off". Press it again: effects come back, toast "Triggers restored".
+- [ ] Hold **PS + Options** for about 1 second: same toggle. It must **not** fire the PS + Create
+      Xbox-shortcut, and holding PS + Create must not fire panic.
+- [ ] While panic is on, abs pulse, traction grain, progressive brake, gas resistance and the
+      gear-change click must all stay off (no resistance at all). Turning panic off restores them.
+- [ ] Rebind the hotkey on the settings page (it must include Ctrl, Alt or Shift). The new combo
+      should work; the old one should not.
+
+**Export / import presets**
+- [ ] Settings page or tray → **Export / import presets…**. Export current (and export all) saves a
+      `.dcpreset` file. Open it: JSON with a schema version, app version and trigger settings — no
+      tester id, install id, email or IP.
+- [ ] **Copy as text**, paste in Notepad (or Discord). **Import from clipboard** (or import the
+      file) should show a preview of what would change, and nothing should change until you
+      confirm. After apply, the sliders should match the file.
+- [ ] Importing a named pack should not overwrite the built-in Default / Light / etc. names.
+
+## 5i. Beta license keys (0.8.2)
+- [ ] First launch (with no key saved) opens the **license** page, even before the setup wizard.
+      Enter a valid ``DC-XXXX-XXXX-XXXX-XXXX`` key: it should be accepted, then continue to the
+      setup wizard (or Settings if you already finished setup). Tray → **License…** reopens it.
+- [ ] A typo or made-up key is rejected and the app stays locked (triggers have no resistance).
+- [ ] After a valid key: unplug the network and restart. Dash Commander should still run (7-day
+      signed offline token). Tray → **Check for updates…** works whether or not a key is present.
+- [ ] If your key is revoked: the next online check shows a lock screen with the Discord invite
+      https://discord.gg/JAGbraKUnX. Updates still work from that screen.
+- [ ] **Update keeps license.** After a valid key is accepted, install a newer build over the top
+      (tray → **Check for updates…** → **Update now**, or run the new Setup exe). After relaunch,
+      you must still be licensed — no license page, triggers still work, the same key is shown
+      under **License…**. You must not have to enter the key again, and it must not count as a
+      second PC. Unplug the network before or right after the update: the 7-day offline token
+      should still unlock the app. Uninstalling should ask whether to delete settings (default
+      No); picking No (or a silent / update uninstall) must leave ``%APPDATA%\DashCommander``
+      and the license in place.
+
 ## 6. Dashboard on your phone (optional)
 - [ ] Right-click the tray icon → **Second screen → Show on another device (QR code)…**.
 - [ ] Scan the QR code with your phone camera and open the link. If Windows asks about the firewall,
@@ -138,12 +265,14 @@ Only if you have the **Store / Xbox app (Game Pass)** version of Forza Horizon 5
 ---
 
 ## What to report
-Please send back:
+Please post in Discord **#bug-reports** (invite: https://discord.gg/JAGbraKUnX). Include:
 1. **The debug log.** Right-click the tray icon → **Save debug log for feedback (to Desktop)**. This
-   saves `DashCommander-debug-….txt` on your Desktop; just send that file. (Or on the Welcome page:
-   *Help & feedback* → **Copy debug log** and paste it into a message.)
+   saves `DashCommander-debug-….txt` on your Desktop; attach that file. (Or on the Welcome page:
+   *Help & feedback* → **Copy debug log** and paste it into the post.)
    It contains your settings, controller info and recent errors. It has no passwords or personal files.
-2. **What you were doing** when something went wrong (menu, driving, which car, USB or Bluetooth).
+   If the app crashed, also **Copy report** from the crash window (or tray → **Report a problem…**).
+2. **The Dash Commander version**, the **game**, and **what you were doing** when something went wrong
+   (menu, driving, which car, USB or Bluetooth).
 3. **How the triggers felt**: too strong, too weak, or just right? Gas, brake, wheelspin buzz, and rev-limit buzz.
 4. **Car names** that were missing or wrong.
 5. A **photo or screenshot** if something looks broken.
@@ -165,3 +294,8 @@ Please send back:
 * **Controller found but triggers do nothing:** check *Adaptive triggers enabled* in the tray menu,
   try USB instead of Bluetooth, and close Steam/DS4Windows.
 * In every case, **save the debug log first** (see above) before restarting, so we can see what happened.
+* **Asked for a license key / locked:** you need a key (form ``DC-XXXX-XXXX-XXXX-XXXX``). Ask the
+  developer on Discord. After a valid key, the app should stay licensed across updates — you should
+  not have to enter it again. Checking for updates still works from the lock screen.
+* **Dash Commander crashed:** start it again and use **Copy report** in the "closed unexpectedly" window
+  (or tray → **Report a problem…**), then paste it into Discord **#bug-reports**.

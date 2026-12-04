@@ -5,35 +5,143 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Versioning & releases
 
-One naming scheme for everything. The version lives in one place: `__version__` in
-`dashcommander/__init__.py`.
+One naming scheme for everything. The version lives in one place in the app (`__version__`).
 
 | Thing | Scheme | Example |
 |---|---|---|
 | App version (`__version__`) | `MAJOR.MINOR.PATCH-beta` | `0.7.1-beta` |
 | Git tag | `vMAJOR.MINOR.PATCH-beta` | `v0.7.1-beta` |
-| Release title (both repos) | `Dash Commander vX.Y.Z-beta`, plus ` (latest beta)` on the newest and ` (superseded)` on all older ones | `Dash Commander v0.7.1-beta (latest beta)` |
+| Release title | `Dash Commander vX.Y.Z-beta`, plus ` (latest beta)` on the newest and ` (superseded)` on all older ones | `Dash Commander v0.7.1-beta (latest beta)` |
 | Installer file | `DashCommander-Setup-X.Y.Z-beta.exe` | `DashCommander-Setup-0.7.1-beta.exe` |
 | In-app title (pages, tray, PWA, exe/installer info) | `Dash Commander vX.Y.Z-beta` | `Dash Commander v0.7.1-beta` |
 | Changelog heading | `## [vX.Y.Z-beta] - YYYY-MM-DD` | `## [v0.7.1-beta] - 2026-11-29` |
 
-How to bump:
-1. **Every update push bumps PATCH** (0.7.1 → 0.7.2). Bump MINOR for a bigger feature set (0.7.x →
-   0.8.0) and reset PATCH; MAJOR stays 0 until 1.0.
-2. Change `__version__`, the README title and TESTING.md installer name, and add a
-   `## [vX.Y.Z-beta]` section here (move items out of *Unreleased*) with a compare link at the bottom.
-3. Commit, push to `main`, and wait for a green build. Then tag `vX.Y.Z-beta` and push the tag.
-4. CI checks that the tag matches `__version__`, builds `DashCommander-Setup-X.Y.Z-beta.exe`, and
-   publishes it on both repos. The release notes come from this changelog section. The new release
-   is titled `(latest beta)` and all older ones are retitled `(superseded)`. Copy this file to the
-   public releases repo.
-5. `tests/test_version_and_fh5.py` fails if the versions disagree or if a stale or typed version
-   string is left in code.
+The newest published release is titled **(latest beta)**; older published releases say **(superseded)**. The installer is named `DashCommander-Setup-X.Y.Z-beta.exe`. Docs in this repo are updated when a release is published.
 
 Note: `v0.7.0-beta.2` is the one tag outside this scheme (it predates it). It is kept as is; the app
 inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-0.7.0-beta.exe`.
 
 ## [Unreleased]
+
+### Added
+
+### Changed
+
+### Fixed
+
+## [v0.8.3-beta] - 2026-12-02
+
+License activation survives updates, and a failed license check no longer locks a valid tester.
+
+### Added
+- TESTING.md check **Update keeps license**: after an upgrade, a previously activated key should still unlock the app (including when the network is unavailable and a signed offline token is still in its grace period).
+
+### Changed
+
+### Fixed
+- **License check during or after an update.** ``check_license`` can return ``invalid`` for a rate
+  limit, a blip, or a missing activation row. The app now falls back to a still-valid signed token
+  (~7-day offline grace) instead of locking a tester who already activated. Definite answers
+  (``valid``, ``revoked``, ``limit_reached``) are still honoured immediately.
+- **Silent uninstall / auto-update no longer offers to delete settings.** Inno runs the previous
+  uninstaller silently on a ``/SILENT`` upgrade. The data-dir prompt is skipped when
+  ``UninstallSilent`` is set, so ``%APPDATA%\DashCommander`` (license key, token, machine id,
+  settings, layouts) is never wiped by an update. A manual uninstall still asks, with the default
+  **No**.
+
+## [v0.8.2-beta] - 2026-12-02
+
+Beta license keys so early tester builds can be issued and revoked.
+
+### Added
+- **Beta license keys.** Testers enter a key of the form ``DC-XXXX-XXXX-XXXX-XXXX`` on first launch
+  (and from the tray: **License…**, also offered in the setup wizard flow). The server stores only a
+  SHA-256 hash of the key, a label, a revoked flag and a max-activation count (default 2). Activations
+  record a hash of a machine id (never the raw id), first/last seen and the app version. Activating or checking a key returns valid, revoked, limit reached or invalid, plus a signed token with a ~7-day offline grace period. Checks are rate-limited. A revoked or expired license shows a lock screen with the Discord invite
+  https://discord.gg/JAGbraKUnX. The auto-updater still works while unlicensed. Adaptive triggers
+  stay off until a valid license is in place. A future Steam ownership check is planned.
+
+### Changed
+
+### Fixed
+
+## [v0.8.1-beta] - 2026-12-02
+
+Trigger feedback (ABS pulse, traction grain, shift light), crash reports, a first-run setup wizard,
+an auto-updater, a panic hotkey, and preset export/import.
+
+### Added
+- **ABS pulse on the brake (L2):** when the brake is pressed and any wheel is locking, a fast
+  (~20-30 Hz) trigger pulse is layered on the existing progressive brake resistance. It uses the
+  DualSense vibration mode with the same per-zone strengths as the weighted pedal (the firmware
+  allows only one effect mode per trigger). Lockup is taken from Forza Data Out tire slip / combined
+  slip, or wheel rotation speed vs car speed, and from Assetto Corsa ``wheelSlip`` plus the physics
+  ``abs`` flag. The pulse stops the instant slip recovers (no hysteresis).
+- **Traction-loss grain on the throttle (R2):** when driven wheels spin (slip above the threshold and
+  throttle above ~10 %), steady gas resistance is reduced and a light grainy vibration, proportional
+  to slip, takes its place. Hysteresis (off at 70 % of the enter threshold) stops it flickering at the
+  edge. Front-wheel-drive cars only look at the front tyres, and so on.
+- **Lightbar shift light:** ``CurrentEngineRpm / EngineMaxRpm`` is mapped green → amber → red, and
+  the bar flashes at redline (default ≥ 97 %). Confirmation flashes (PS + Create, translation
+  on/off) take priority, then the shift light returns.
+- Each of the three effects has an on/off toggle and a **0–100 % strength slider** in the settings UI
+  and in per-car / built-in presets. Defaults: ABS on at 60 %, traction on at 50 %, shift light on at
+  100 %. Existing 1–8 strength values are migrated (untouched defaults become the new ones; other
+  values scale). These settings are included in the opt-in beta settings snapshot.
+- **Crash reports.** Every crash now leaves a scrubbed report in `<data folder>\crashes\`
+  (`crash-YYYYMMDD-HHMMSS.txt` + `.json`): app version, Windows version, Python/frozen, controller model
+  and connection, translation-layer state, game and plugins, enabled features, last 200 log lines and the
+  full traceback. User name/home path → `%USERPROFILE%`, PC name → `<pc>`, private IPs → `<lan-ip>`, other
+  IPs → `<ip>`, MACs, serials, device instance IDs and emails removed.
+  - Next start after a crash: **"Dash Commander closed unexpectedly"** window with **Copy report**
+    (paste-ready for #bug-reports), **Open folder**, **Send report** (straight away if beta stats are on,
+    otherwise a one-time "send just this one" consent that doesn't turn stats on) and **Dismiss**.
+  - Tray → **Report a problem…** builds the same report on demand (latest log + settings summary).
+  - Sent crash reports are insert-only, size-capped, and rate-limited per install; **Delete my shared data** removes them too.
+- **First-run setup wizard** (also **Setup wizard…** in the tray). Walks through controller
+  detection (DualSense / Edge, USB or Bluetooth), installed supported games (Steam and Microsoft
+  Store / Xbox app for FH4/5/6 and Assetto Corsa / ACC), the PC's LAN IP and the exact Data Out
+  settings for the game (IP = that LAN address, port 5607; Store games mention the loopback /
+  LAN-IP note), a live "waiting for packets…" check that turns green when Data Out arrives,
+  translation-layer status, the conflict scan, the optional beta-stats consent step (same wording
+  and default-off as before), and the dash QR / URL for a phone. The wizard is skippable and is
+  remembered as completed (`first_run_done`).
+- **Auto-updater.** On startup and every 12 hours, Dash Commander checks the public releases repo (including prereleases) and compares release tags using SemVer (so a `-beta` build is older than the same numbers without it). If a newer build is out, a
+  tray notice opens a small window with the release notes and **Update now**, **View release page**
+  (the GitHub release *page* only), **Skip this version**, and **Remind later**. Update now
+  downloads the installer to a temp folder, verifies its SHA-256 against a published
+  `SHA256SUMS.txt` asset (or a `SHA-256:` line in the notes), then runs Inno Setup `/SILENT` and
+  relaunches. There is no checksum → the installer is not run. The check is on by default and can
+  be turned off in settings / the tray. Dash Commander never installs without a click. Offline is a
+  soft failure (no crash, no retry storm).
+- **Panic hotkey.** Default **Ctrl+Alt+P** (rebindable; must include a modifier) and a controller
+  combo (hold **PS + Options** for 1 second — does not conflict with **PS + Create**) instantly set
+  both triggers to zero resistance, stop rumble, flash the lightbar red, and show a tray toast
+  "Triggers off". Press again to restore. Panic takes priority over every effect, including the
+  gear-change click.
+- **Settings export / import.** Export the current preset, or all presets, to a `.dcpreset` JSON
+  file (schema version, app version, effect settings, optional car/game tags). No name, email,
+  install id, IP or other PII. Import validates the file, migrates older schemas / 1–8 strength
+  values, and shows a preview diff before applying. **Copy as text** is for pasting in Discord;
+  you can also import from the clipboard. When beta settings stats are on, sessions are tagged
+  with `preset_fingerprint` — a 16-hex hash of the preset contents — so testers who imported the
+  same shared pack aggregate together (the live fingerprint stays sticky while your settings still
+  match what you imported).
+
+### Fixed
+- After a PS + Create (or translation) confirmation flash, the lightbar returns to the shift-light
+  colour — or default blue if the shift light is off — instead of always snapping back to blue.
+
+### Changed
+- Crash files moved from the data folder (`crash-*.txt`) into its `crashes\` subfolder, and console
+  mode no longer writes a second report for the same runtime crash.
+
+### Notes
+- The DualSense can only run one trigger effect mode at a time, so the ABS pulse *is* the progressive
+  brake shape in vibration mode, not a second effect mixed with feedback. The gear-change shift click
+  still wins on both triggers for its short duration. The trigger test remains a toggle.
+- Assetto Corsa shared memory is still opened read-only and never created. The physics read now
+  includes the ``abs`` flag (offset 252); older, smaller maps still attach.
 
 ## [v0.8.0-beta] - 2026-11-30
 
@@ -97,10 +205,6 @@ double-input detection, and opt-in anonymous beta settings stats.
   - Rows queue in `beta_telemetry_queue.jsonl` (capped) and upload at session end, exit and every 15 min
     to Supabase's REST API with the public key; exponential backoff, never blocks the UI or crashes on
     network errors. No endpoint configured = local only, UI says "not configured".
-  - Backend: `backend/supabase/schema.sql` (insert-only RLS for the public key, `delete_my_data` RPC,
-    `settings_leaderboard` / `settings_switches` / `tester_overview` views with diff vs. the baseline)
-    and a step-by-step `backend/supabase/README.md`. CI bakes `SUPABASE_URL` / `SUPABASE_ANON_KEY`
-    secrets into the build when present (`tools/write_build_defaults.py`).
 
 ### Known gaps
 - **PS before Create can leak a brief Guide press.** Guide/Back are hidden only once both buttons are
@@ -399,13 +503,16 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - Dashboard layout shrink bug (the "shrink fix").
 - CI runs the tests in UTF-8 mode on Windows.
 
-[Unreleased]: https://github.com/DaIslandGames/dash-commander/compare/v0.8.0-beta...HEAD
-[v0.8.0-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.6-beta...v0.8.0-beta
-[v0.7.6-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.5-beta...v0.7.6-beta
-[v0.7.5-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.4-beta...v0.7.5-beta
-[v0.7.4-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.3-beta...v0.7.4-beta
-[v0.7.3-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.2-beta...v0.7.3-beta
-[v0.7.2-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.1-beta...v0.7.2-beta
-[v0.7.1-beta]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta.2...v0.7.1-beta
-[v0.7.0-beta.2]: https://github.com/DaIslandGames/dash-commander/compare/v0.7.0-beta...v0.7.0-beta.2
-[v0.7.0-beta]: https://github.com/DaIslandGames/dash-commander/releases/tag/v0.7.0-beta
+[Unreleased]: https://github.com/DaIslandGames/dash-commander-releases/releases
+[v0.8.3-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.3-beta
+[v0.8.2-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.2-beta
+[v0.8.1-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.1-beta
+[v0.8.0-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.0-beta
+[v0.7.6-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.6-beta
+[v0.7.5-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.5-beta
+[v0.7.4-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.4-beta
+[v0.7.3-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.3-beta
+[v0.7.2-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.2-beta
+[v0.7.1-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.1-beta
+[v0.7.0-beta.2]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.0-beta.2
+[v0.7.0-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.7.0-beta
