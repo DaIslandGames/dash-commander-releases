@@ -23,11 +23,63 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.8.5-beta] - 2026-12-04
+
+A tester-focused update: the shift-point buzz, game rumble, brake feel, button presses, and focus during a race.
+
+The **shift-point buzz** (a vibration on R2 near the rev limit) now follows the slider. **99% or 100% means "at the limiter."** If a car never reaches the top of the rev counter, the buzz still starts when the needle pins, and it stays on through limiter bounce.
+
+If a buzz always starts at the **same RPM** and the slider or buzz strength does nothing (around 7,500–7,600 on the 2020 GR Supra), that is Forza Horizon 5's **own controller vibration**, forwarded through Xbox translation — not the R2 effect. On Diagnostics, untick **Forward game rumble** or set its strength to 0, or turn off Vibration in FH5's settings, then test the R2 buzz again.
+
+**Brake progression** has a wider, smoother range at any base stiffness. Every setting has a hover / tap tooltip. Short button taps and the first press after the pad connects now register. The **PS button no longer maps to Xbox Guide** unless you opt in (Guide opens Game Bar and feels like alt-tab). Auto prompt windows wait until you leave the game, so they don't steal focus mid-race.
+
 ### Added
+- **Forward game rumble can be muted or scaled** (Diagnostics, next to the Xbox controller options). When Xbox translation is on, Forza Horizon 5 often vibrates the virtual pad at its own shift / redline point (a fixed RPM; on the 2020 GR Supra testers felt it around 7,500-7,600). That motor buzz is the game's rumble, not the R2 shift-point effect, so the shift-point slider and buzz strength cannot change it. Untick Forward game rumble, turn the strength to 0, or turn off Vibration in FH5's settings, then test the R2 buzz again. Default is still on at 100 %.
+- **Xbox translation no longer maps PS to Guide or the touchpad to Back, unless you opt in.** Guide is the Xbox button and opens Xbox Game Bar (it looks like alt-tab). A touchpad click used to be Back; together with Options (Start) that is a Start+Back chord some overlays treat as Guide, and a thumb pressing Options can graze the touchpad. Options still maps to Start, Create to Back. Tick the boxes on Diagnostics if a game needs Guide or touchpad-as-Back. The PS + Create shortcut is unchanged.
+- **Auto prompt windows wait until the game is not in the foreground.** Update, conflicts, license, crash and double-input windows no longer pop over a race and steal focus. They open when you leave the game. If a window must be created while a game has focus, it is asked not to activate (SW_SHOWNOACTIVATE) and is not focused. A browser is not opened as a fallback in that case.
+
+- **Hover / tap tooltips on every setting.** Each control on the Settings page, the dashboard
+  Controls drawer, Diagnostics, the setup wizard (license key, data sharing, conflicting apps) and
+  the layout editor now has a small **?** next to it. Hover the row with a mouse, or **tap the ?**
+  on a phone, tablet or second screen (it stays open until you tap elsewhere or press Esc; keyboard
+  users can Tab to it). Each tip says what the setting does, its range and units, and a tip. A test
+  fails if a new setting ships without one.
+- **Moving the shift-point buzz or gear-change click sliders plays a one-second preview** on the
+  controller, so you can feel strength changes without driving to the rev limiter.
 
 ### Changed
+- Xbox translation: PS does not send Xbox Guide unless "Map PS to Xbox Guide" is on (Diagnostics). Touchpad click does not send Back unless "Map touchpad click to Back" is on. Defaults are off so a racer keeps focus.
+- **Brake progression has a much wider feel and works with any base stiffness.** Progression 10 now
+  starts at the lightest touch (1) and reaches the strongest resistance (8) on a full press, whatever
+  the base stiffness; progression 0 is still a flat pedal at the base stiffness, and the default (5
+  base, 6 progression) starts softer than before (zones 2-2-2-3-3-4-5-6-7 instead of 3-3-3-3-4-4-5-6-7).
+  Before, the light and heavy ends were both scaled off the base stiffness (a low base left almost no
+  range and high progression ended at only base+3), so progression above the base looked flat and
+  stair-stepped and a full press rarely reached maximum. Throttle settings are untouched.
+- **The shift point slider now reads in percent** (70% to 100% of max RPM, was 0.70 to 1.00), and
+  **99% or 100% means "at the rev limiter"**. Forza's limiter bounces a hair under the car's
+  maximum RPM, so those settings arm at 98.5% instead of waiting for a number the car never
+  reaches. The buzz also stays on through limiter bounce (it releases 2 points lower) instead of
+  stuttering.
+- **The lightbar shift light no longer flashes before your shift point.** It used to flash red at
+  97% regardless of the slider; it now flashes at 97% or your shift point, whichever is later, and
+  the amber to red blend ends there. Defaults look the same as before.
+- Setting labels say which effect they control: **Shift-point buzz (R2, near the rev limit)** is
+  separate from **Gear-change click (every shift)**.
 
 ### Fixed
+- **Shift-point buzz at 99 % or 100 % now fires on FH5 cars whose limiter sits below EngineMaxRpm.** 0.8.4 waited for rpm / max to reach the slider (a 99 % setting never buzzed if the car limited at 97 %). The current build already treated 99/100 % as "at the limiter" at 98.5 %; it now also arms a hair under this car's observed peak once the needle has pinned at high throttle, and it still holds through limiter bounce. Old 0.8.2–0.8.4 settings files keep their fraction (0.97 stays 97 %, not 0.97 % or 100 %), and a percentage (97) is converted instead of being clamped to 1.0. The first-run wizard does not rewrite trigger settings on upgrade.
+- **Xbox translation: short taps and the first press after the pad connects now register.** Games poll XInput about once a frame, but a DualSense tap can be pressed and released between two polls, so the first press did nothing and the second worked. Every digital button is now held on the virtual pad for at least 40 ms, a neutral report is sent when the pad is plugged (so the first real press isn't also the first update the game sees), leftover HID reports are drained at connect, and output writes wait for an in-flight input read so a trigger-effect write can't drop the next button press.
+- **Pressing Options should no longer alt-tab you out of a race through Dash Commander.** The DualSense Options button was already mapped to Xbox Start (not Guide) on USB and Bluetooth; Guide (PS) and touchpad-as-Back, plus auto prompt windows, could still steal focus. Guide and touchpad mapping are now off by default, and auto prompts are deferred while the game is in the foreground.
+- Forza Horizon packets reported as 323 bytes, and parked-car packets of an unexpected length, are now
+  read at the Horizon offset instead of possibly the Motorsport one. Forza Horizon 5 and 6 (and 4)
+  are parsed identically: same 324-byte layout, same fields and ranges.
+- **"Test triggers" ignored your settings.** The demo played fixed shift click and shift buzz
+  strengths, so changing the shift buzz strength (or click strength / length / triggers) seemed to
+  do nothing. It now plays your values.
+- A shift point typed as a percentage (for example `99` in a hand-edited settings file or a shared
+  preset) was clamped to 100% and the buzz never started; it is now read as 99%.
+- The Diagnostics shift-buzz test and the real buzz now share one code path, so they can't drift.
 
 ## [v0.8.4-beta] - 2026-12-04
 
@@ -564,6 +616,7 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - CI runs the tests in UTF-8 mode on Windows.
 
 [Unreleased]: https://github.com/DaIslandGames/dash-commander-releases/releases
+[v0.8.5-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.5-beta
 [v0.8.4-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.4-beta
 [v0.8.3-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.3-beta
 [v0.8.2-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.2-beta

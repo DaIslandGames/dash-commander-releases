@@ -1,4 +1,4 @@
-# Dash Commander v0.8.4-beta
+# Dash Commander v0.8.5-beta
 
 Dash Commander is a small Windows tray app for racing games such as Forza Horizon and Forza Motorsport.
 It turns the game's telemetry into **DualSense / DualSense Edge adaptive-trigger effects** (brake weight,
@@ -7,10 +7,10 @@ on a phone, tablet or second screen.
 
 This repo only hosts the installer downloads. The source code is private.
 
-**Status:** beta, release `v0.8.4-beta`. Expect rough edges, and please report anything odd in
+**Status:** beta, release `v0.8.5-beta`. Expect rough edges, and please report anything odd in
 [Discord](https://discord.gg/JAGbraKUnX) (**#bug-reports**). What changed: [CHANGELOG.md](CHANGELOG.md).
 
-**Latest download:** [Dash Commander v0.8.4-beta](https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.4-beta) → **DashCommander-Setup-0.8.4-beta.exe**. The newest release is always the one marked **(latest beta)**; older ones say **(superseded)**.
+**Latest download:** [Dash Commander v0.8.5-beta](https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.5-beta) → **DashCommander-Setup-0.8.5-beta.exe**. The newest release is always the one marked **(latest beta)**; older ones say **(superseded)**.
 
 A **license key** is required (since 0.8.2). Enter it on first launch. If you need a key, ask the
 developer on [Discord](https://discord.gg/JAGbraKUnX).
@@ -60,8 +60,8 @@ unless you say yes). See [PRIVACY.md](PRIVACY.md) and [CHANGELOG.md](CHANGELOG.m
 
 ## Install
 
-1. Open the [v0.8.4-beta release page](https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.4-beta)
-   and download **DashCommander-Setup-0.8.4-beta.exe** from the newest release, **Dash Commander v0.8.4-beta (latest beta)**.
+1. Open the [v0.8.5-beta release page](https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.5-beta)
+   and download **DashCommander-Setup-0.8.5-beta.exe** from the newest release, **Dash Commander v0.8.5-beta (latest beta)**.
 2. Run it. You don't need admin rights to install. Leave **Allow Dash Commander through Windows
    Firewall** ticked: Windows asks for permission once (click **Yes**) so the game can reach the app.
 3. **Windows SmartScreen warning is expected.** The installer isn't code-signed yet, so Windows may
