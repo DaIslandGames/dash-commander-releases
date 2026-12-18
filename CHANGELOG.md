@@ -23,6 +23,18 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.8.7-beta] - 2026-12-18
+
+Hotfix for the trigger feel bugs found after v0.8.6-beta.
+
+- **Brake stiffness** 1-8 now sets the pedal's overall force: the curve tops out at the stiffness setting. **Brake progression** only shapes the curve (softer initial bite, steeper ramp into a firm wall over the last ~20 %). Before, high progression made stiffness 2/3/4, 5/6 and 7/8 feel the same.
+- **Gas stiffness** 1-8 now scales the whole throttle ramp, so each step feels different. In Full dynamic the resistance also follows the stiffness setting instead of squeezing 1-8 together.
+- **Gas free travel** always stays free. The throttle start zone used to paint resistance over the free-travel zones when Start zone resistance was above 0; the start zone now begins after free travel.
+- **Shift cue under partial throttle**: the cue is now felt from 10 % of R2 travel (was 40 %), and between pulses R2 returns to the normal throttle resistance instead of going limp. Test Triggers and the slider preview do the same. The knock and pulse cadence are unchanged.
+- **Shift-point timing**: fast low-gear pulls (about 1500 rpm/s and up) keep the shift-point slider value; only slow high-gear pulls move the cue later, toward 95.5 %. The climb-rate estimate no longer starts from 0 after an upshift.
+- **Update window** checks the running version after the installer starts and shows "Updated to vX.Y.Z! You can close this window." Release notes now render headings, bold text and bullets instead of raw Markdown.
+- **Settings**: Auto Select and the Select Game dropdown are the same height, and the bottom setup buttons have even spacing.
+
 ## [v0.8.6-beta] - 2026-12-17
 
 A big tester update: the shift-point buzz learns each car's real rev limiter and gets a distinct feel, the installer no longer bundles the ViGEmBus driver, and first-run setup and Settings are cleaner.
@@ -673,6 +685,7 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - CI runs the tests in UTF-8 mode on Windows.
 
 [Unreleased]: https://github.com/DaIslandGames/dash-commander-releases/releases
+[v0.8.7-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.7-beta
 [v0.8.6-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.6-beta
 [v0.8.5-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.5-beta
 [v0.8.4-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.4-beta
