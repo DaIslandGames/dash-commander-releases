@@ -23,6 +23,63 @@ inside it reports `0.7.0-beta`, and its installer is named `DashCommander-Setup-
 
 ## [Unreleased]
 
+## [v0.8.6-beta] - 2026-12-17
+
+A big tester update: the shift-point buzz learns each car's real rev limiter and gets a distinct feel, the installer no longer bundles the ViGEmBus driver, and first-run setup and Settings are cleaner.
+
+**Shift-point buzz** now uses each car's real rev limiter instead of the top of the tach, so it works on cars whose limiter is below EngineMaxRpm. It has a new, distinct feel: a short knock when you reach the shift point, then a tight high-pitch pulse, so it is easier to tell apart from ABS and wheelspin. On slow high-gear pulls the cue waits until you are closer to the limiter (around 95-96 %) instead of buzzing several seconds early. Two consistent limiter bounces now lock in a car's limiter.
+
+The **installer is driver-free**: ViGEmBus is optional and only needed for Microsoft Store / Xbox app / Game Pass games. The **first-run setup wizard** is simpler, and **Settings** has a compact layout. Xbox translation no longer attaches a virtual Xbox controller for Store background apps while a native-DualSense Steam game (like FH6) is running.
+
+### Added
+- License-tied beta release channel. Each license key has a `release_channel`
+  (`stable` by default, `beta` opt-in) in Supabase. Stable licenses keep the current update check
+  but skip early `vX.Y.Z-beta.N` builds; beta licenses are offered the newest build by version,
+  stable or early beta. The app caches the channel from license activation/check (missing or
+  unknown = `stable`, also while offline) and shows a small `BETA` badge only on the beta channel
+  or when running a `-beta.N` build. Tagging `vX.Y.Z-beta.N` publishes a GitHub Pre-release that is
+  never marked Latest and does not retitle or replace the public releases; `vX.Y.Z` tags publish as
+  Latest stable; existing `vX.Y.Z-beta` tags publish exactly as before.
+  - The database change is additive (a `release_channel` column, default `stable`); setup and the
+    commands to mint beta-channel codes or move a key between channels are in the Supabase README.
+  - Cut an early build: set `__version__` to e.g. `0.8.6-beta.1`, add `## [v0.8.6-beta.1]` to this file,
+    merge, then tag `v0.8.6-beta.1` and push the tag.
+
+- **Anonymous learned shift / limiter stats (opt-in).** If **Share anonymous stats** is on, learned car limiter and two-speed EV shift RPMs are shared anonymously (car, game, RPMs, app version; no personal info) to build a community limiter database. **Delete my shared data** removes them too.
+- **Draft EULA** (Redline Foundry, marked as draft). The installer publisher is now Redline Foundry.
+
+### Changed
+- **Driver-free installer, optional ViGEmBus (DSX-style).** The installer no longer bundles or runs the
+  ViGEmBus driver setup, and has no driver task or admin prompt for it. Upgrades remove the leftover
+  driver setup that older versions copied to the `drivers` folder (an installed driver is never touched).
+  Xbox controller translation still uses ViGEmBus when it's already installed (ViGEmClient.dll is still
+  included). When it's missing or too old, the tray, Diagnostics and setup wizard explain that the driver
+  is optional (only Microsoft Store / Xbox app / Game Pass games need it; Steam games use Steam Input),
+  link to the official [ViGEmBus 1.22.0 release](https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0)
+  and offer **Recheck**.
+
+- **Setup wizard polish:** no Settings / Skip buttons, license auto-advance, two-button data sharing choice, a Steam tip instead of a list of apps to close, a required controller step with a live input test and trigger demo, a supported games list, the ViGEmBus step only when needed, combined Data Out + live packet test, and a single QR code.
+- **Settings page:** removed the beta tune-triggers card; balanced compact 3-column layout, collapsible trigger sections, **Test triggers** moved into Triggers, leading ? icons, and Auto Select plus a manual game dropdown.
+- **Shift-point cue feel:** a 50 ms knock on R2 when you cross the shift point, followed by a pulsed ~100 Hz cadence instead of a flat buzz.
+- **Shift timing on slow high-gear pulls:** smoothed RPM climb rate holds the cue back to about 0.4 s before the limiter, capped at 95.5 %. Fast low-gear pulls keep your slider setting.
+
+### Fixed
+- **Shift-point buzz now uses each car's real rev limiter, not EngineMaxRpm.** Forza's EngineMaxRpm
+  is the top of the tach; on many cars the limiter is lower (2023 Audi R8 V10 GT: 10000 vs ~9250,
+  92.5 %), so a 95 % shift point was never reached and R2 never buzzed. The buzz now arms at
+  "shift point x limiter". Limiters are learned while you drive (full-throttle plateau / bounce at
+  the limiter, two consistent bounces, accepted down to 70 % of max) and saved to
+  car_limiters.json next to settings.json, keyed by car + EngineMaxRpm so engine swaps are learned
+  separately. A set of measured FH6 limiters ships as defaults (your learned values override them).
+  Until a car's limiter is known, the buzz arms at 90 % of max (99-100 % still means "at the
+  limiter").
+- **Electric cars:** single-speed EVs never get a shift buzz. Two-speed EVs (Taycan / e-tron GT)
+  learn where gear 1 tops out from real 1 -> 2 upshifts and buzz only in gear 1, never in top gear.
+
+- **Limiter learning is faster:** two consistent limiter bounces lock in the car's limiter (was three), and the first real bounce arms all slider settings.
+- **Ghost Xbox controller connect/disconnect popups:** Xbox translation ignores Windows Store background apps and does not auto-attach the virtual pad while a native-DualSense Steam game is running, unless you set that game to On.
+- **Settings and tray:** Settings IP readout, trigger layout, 60 FPS setup input, demo, and tray exit fixes.
+
 ## [v0.8.5-beta] - 2026-12-04
 
 A tester-focused update: the shift-point buzz, game rumble, brake feel, button presses, and focus during a race.
@@ -616,6 +673,7 @@ installer still say 0.7.0-beta (`DashCommander-Setup-0.7.0-beta.exe`).
 - CI runs the tests in UTF-8 mode on Windows.
 
 [Unreleased]: https://github.com/DaIslandGames/dash-commander-releases/releases
+[v0.8.6-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.6-beta
 [v0.8.5-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.5-beta
 [v0.8.4-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.4-beta
 [v0.8.3-beta]: https://github.com/DaIslandGames/dash-commander-releases/releases/tag/v0.8.3-beta
